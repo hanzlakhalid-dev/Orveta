@@ -13,12 +13,14 @@ import { ToolContentSections } from "@/components/tools/tool-content-sections";
 import { ToolDisclaimer } from "@/components/tools/tool-disclaimer";
 import { categoryLabels } from "@/types/tool";
 import { getRelatedTools } from "@/lib/tools-registry";
+import { blogPosts } from "@/lib/blog-registry";
 import { appCategoryByToolCategory, serializeJsonLd } from "@/lib/structured-data";
 import { siteConfig } from "@/lib/site-config";
 import type { Tool } from "@/types/tool";
 
 export function ToolPageLayout({ tool, children }: { tool: Tool; children: React.ReactNode }) {
   const related = getRelatedTools(tool.slug);
+  const guides = blogPosts.filter((post) => post.relatedTools?.includes(tool.slug));
   const Icon = tool.icon;
 
   const jsonLd = {
@@ -152,6 +154,26 @@ export function ToolPageLayout({ tool, children }: { tool: Tool; children: React
                 <ToolCard key={relatedTool.slug} tool={relatedTool} />
               ))}
             </div>
+
+            {guides.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display text-xl font-semibold text-foreground">
+                  Related guides
+                </h2>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {guides.map((post) => (
+                    <li key={post.slug}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="text-sm font-medium text-primary hover:underline"
+                      >
+                        {post.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { CalendarClock, FileText, Calculator, Timer, Search, ShoppingCart, BarChart3, Link2, KeyRound, ScrollText, Lock, Braces, Contrast, LayoutGrid, FileImage, Building2, TrendingUp, PieChart, Car, Scale, Snowflake, Home, FileSignature, ShieldCheck, Database, ShieldHalf, Users, ServerCrash, Fingerprint, Tag, Video, Gauge, Handshake, Map, MailCheck, Scissors, Terminal, DatabaseZap, RefreshCw, Ratio, GitBranch, Container, Regex, Diff, Podcast, FileSpreadsheet, Radio, CaseSensitive, FileDigit, ListTree } from "lucide-react";
 
 import { categoryLabels, type Tool, type ToolCategory } from "@/types/tool";
+import { relatedToolSlugs } from "@/lib/related-tools";
 
 /**
  * Single source of truth for every tool on Orveta.
@@ -2413,9 +2414,22 @@ export function getRelatedTools(slug: string, limit = 3): Tool[] {
   const current = getToolBySlug(slug);
   if (!current) return tools.slice(0, limit);
 
-  const sameCategory = tools.filter((t) => t.slug !== slug && t.category === current.category);
-  const others = tools.filter((t) => t.slug !== slug && t.category !== current.category);
-  return [...sameCategory, ...others].slice(0, limit);
+  // Curated list first (see related-tools.ts); unknown slugs are ignored.
+  const curated = (relatedToolSlugs[slug] ?? [])
+    .filter((s) => s !== slug)
+    .map((s) => getToolBySlug(s))
+    .filter((t): t is Tool => Boolean(t));
+  if (curated.length >= limit) return curated.slice(0, limit);
+
+  // Fallback: same category first, then everything else, in registry order.
+  const picked = new Set(curated.map((t) => t.slug));
+  const sameCategory = tools.filter(
+    (t) => t.slug !== slug && !picked.has(t.slug) && t.category === current.category
+  );
+  const others = tools.filter(
+    (t) => t.slug !== slug && !picked.has(t.slug) && t.category !== current.category
+  );
+  return [...curated, ...sameCategory, ...others].slice(0, limit);
 }
 
 export function searchTools(query: string): Tool[] {
