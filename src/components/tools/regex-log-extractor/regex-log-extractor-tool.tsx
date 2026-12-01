@@ -11,16 +11,105 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { CopyButton } from "@/components/tools/copy-button";
-import { extractMatches, toCsv, toJson, sampleLogText, samplePattern } from "@/lib/generators/regex-log-extractor";
+import {
+  extractMatches,
+  toCsv,
+  toJson,
+  sampleLogText,
+  samplePattern,
+  type ExtractionResult,
+} from "@/lib/generators/regex-log-extractor";
+
+/** A pattern that runs longer than this is stopped. Some patterns can take hours on a short line. */
+const TIME_LIMIT_MS = 3000;
+/** The table shows this many rows; the copy buttons always include every row. */
+const DISPLAY_ROW_LIMIT = 500;
+
+const TIMEOUT_MESSAGE =
+  "This pattern took longer than 3 seconds on your text, so it was stopped. Patterns with a repeat inside a repeat, such as (a+)+ or (\\w+\\s?)*, can take extremely long. Try a simpler pattern, or paste fewer lines.";
+
+type RunState = { status: "done" | "running"; result: ExtractionResult } | { status: "timeout"; result: ExtractionResult };
+
+interface ActiveRun {
+  worker: Worker;
+  timer: number;
+}
 
 export function RegexLogExtractorTool() {
   const [logText, setLogText] = React.useState(sampleLogText);
   const [pattern, setPattern] = React.useState(samplePattern);
   const [caseInsensitive, setCaseInsensitive] = React.useState(false);
+  const [protectFormulas, setProtectFormulas] = React.useState(true);
+  const [run, setRun] = React.useState<RunState>(() => ({
+    status: "done",
+    result: extractMatches(sampleLogText, samplePattern, false),
+  }));
+  const activeRef = React.useRef<ActiveRun | null>(null);
+  const isFirstRun = React.useRef(true);
 
-  const result = extractMatches(logText, pattern, caseInsensitive);
-  const csv = toCsv(result.columns, result.rows);
-  const json = toJson(result.rows);
+  // The matching runs in a background worker that is stopped after TIME_LIMIT_MS, so a pattern that
+  // never finishes can't freeze the page. If a worker can't be started, the matching runs directly.
+  React.useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+
+    function stop() {
+      const active = activeRef.current;
+      if (!active) return;
+      window.clearTimeout(active.timer);
+      active.worker.terminate();
+      activeRef.current = null;
+    }
+
+    function runDirectly() {
+      setRun({ status: "done", result: extractMatches(logText, pattern, caseInsensitive) });
+    }
+
+    function start() {
+      stop();
+      if (typeof Worker === "undefined") {
+        runDirectly();
+        return;
+      }
+      let worker: Worker;
+      try {
+        worker = new Worker(new URL("./regex-extractor.worker.ts", import.meta.url));
+      } catch {
+        runDirectly();
+        return;
+      }
+      const timer = window.setTimeout(() => {
+        stop();
+        setRun({
+          status: "timeout",
+          result: { success: false, error: TIMEOUT_MESSAGE, columns: [], rows: [], totalLines: 0, matchedLines: 0 },
+        });
+      }, TIME_LIMIT_MS);
+      activeRef.current = { worker, timer };
+      setRun((previous) => ({ status: "running", result: previous.result }));
+      worker.onmessage = (event: MessageEvent<{ id: number; result: ExtractionResult }>) => {
+        stop();
+        setRun({ status: "done", result: event.data.result });
+      };
+      worker.onerror = () => {
+        stop();
+        runDirectly();
+      };
+      worker.postMessage({ id: 0, logText, pattern, caseInsensitive });
+    }
+
+    const debounce = window.setTimeout(start, 250);
+    return () => {
+      window.clearTimeout(debounce);
+      stop();
+    };
+  }, [logText, pattern, caseInsensitive]);
+
+  const result = run.result;
+  const csv = React.useMemo(() => toCsv(result.columns, result.rows, protectFormulas), [result, protectFormulas]);
+  const json = React.useMemo(() => toJson(result.rows), [result]);
 
   function loadSample() {
     setLogText(sampleLogText);
@@ -90,10 +179,15 @@ export function RegexLogExtractorTool() {
             </CardTitle>
             <CardDescription>Every line the pattern matched, split into columns.</CardDescription>
           </div>
-          {result.success && result.totalLines > 0 && (
-            <Badge variant="outline">
-              {result.matchedLines} of {result.totalLines} lines matched
-            </Badge>
+          {run.status === "running" ? (
+            <Badge variant="outline">Matching…</Badge>
+          ) : (
+            result.success &&
+            result.totalLines > 0 && (
+              <Badge variant="outline">
+                {result.matchedLines} of {result.totalLines} lines matched
+              </Badge>
+            )
           )}
         </CardHeader>
         <CardContent className="space-y-4">
@@ -115,7 +209,7 @@ export function RegexLogExtractorTool() {
                     </tr>
                   </thead>
                   <tbody>
-                    {result.rows.map((row, idx) => (
+                    {result.rows.slice(0, DISPLAY_ROW_LIMIT).map((row, idx) => (
                       <tr key={idx} className="border-b border-border/60 last:border-0">
                         {result.columns.map((col) => (
                           <td key={col} className="whitespace-nowrap px-3 py-2 font-mono text-muted-foreground">
@@ -128,9 +222,29 @@ export function RegexLogExtractorTool() {
                 </table>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              {result.rows.length > DISPLAY_ROW_LIMIT && (
+                <p className="text-xs text-muted-foreground">
+                  Showing the first {DISPLAY_ROW_LIMIT} of {result.rows.length} rows. The copy buttons include all{" "}
+                  {result.rows.length} rows.
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3">
                 <CopyButton getText={() => csv} label="Copy as CSV" successMessage="CSV copied" />
                 <CopyButton getText={() => json} label="Copy as JSON" successMessage="JSON copied" variant="outline" />
+              </div>
+
+              <div className="flex items-start gap-2">
+                <Switch checked={protectFormulas} onCheckedChange={setProtectFormulas} id="protect-formulas" className="mt-0.5" />
+                <div>
+                  <Label htmlFor="protect-formulas" className="cursor-pointer text-sm font-normal text-muted-foreground">
+                    Protect against spreadsheet formulas in the CSV
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    Spreadsheets run a cell that starts with = + - or @ as a formula. When this is on, those cells get a
+                    leading apostrophe in the CSV (plain numbers are left alone). Turn it off if you need the exact text.
+                  </p>
+                </div>
               </div>
             </>
           )}

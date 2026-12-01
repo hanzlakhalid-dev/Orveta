@@ -28,7 +28,9 @@ function decodeEntities(str: string): string {
     if (ent[0] === "#") {
       const isHex = ent[1] === "x" || ent[1] === "X";
       const code = parseInt(isHex ? ent.slice(2) : ent.slice(1), isHex ? 16 : 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+      // Only real characters are converted; numbers that aren't valid character codes stay as written.
+      const isCharacter = Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
+      return isCharacter ? String.fromCodePoint(code) : match;
     }
     return NAMED_ENTITIES[ent] ?? match;
   });
@@ -44,14 +46,32 @@ export function extractHeadings(rawHtml: string): HeadingNode[] {
   const html = rawHtml
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
-  const regex = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  // The opening tag may contain ">" inside a quoted attribute value (title="a>b").
+  // The pieces are length-limited (5,000) so broken markup can't make the search slow.
+  const openTag = /<h([1-6])\b(?:[^>"']|"[^"]{0,5000}"|'[^']{0,5000}'){0,5000}>/gi;
+  // Where the last closing tag of each level is. An opening tag after it can never be closed, so it is
+  // skipped without scanning to the end of the page for every unclosed heading.
+  const lastClose: Record<number, number> = {};
+  for (let lvl = 1; lvl <= 6; lvl++) {
+    const closeAll = new RegExp(`</h${lvl}\\s*>`, "gi");
+    let c: RegExpExecArray | null;
+    lastClose[lvl] = -1;
+    while ((c = closeAll.exec(html)) !== null) lastClose[lvl] = c.index;
+  }
   const headings: HeadingNode[] = [];
   let m: RegExpExecArray | null;
   let index = 0;
-  while ((m = regex.exec(html)) !== null) {
+  while ((m = openTag.exec(html)) !== null) {
     const level = parseInt(m[1], 10);
-    const text = decodeEntities(stripTags(m[2])).replace(/\s+/g, " ").trim();
+    const contentStart = m.index + m[0].length;
+    if (contentStart > lastClose[level]) continue;
+    const close = new RegExp(`</h${level}\\s*>`, "gi");
+    close.lastIndex = contentStart;
+    const end = close.exec(html);
+    if (!end) continue;
+    const text = decodeEntities(stripTags(html.slice(contentStart, end.index))).replace(/\s+/g, " ").trim();
     headings.push({ level, text, index: index++ });
+    openTag.lastIndex = end.index + end[0].length;
   }
   return headings;
 }

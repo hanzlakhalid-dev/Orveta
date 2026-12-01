@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface StrengthCriteria {
   minLength8: boolean;
   minLength12: boolean;
@@ -40,6 +42,33 @@ function hasRepeatedRun(password: string): boolean {
   return /(.)\1{2,}/.test(password);
 }
 
+/**
+ * Shortens a password to the part that adds real variety. A password built by repeating one block
+ * ("abcabcabc") counts only the block, and a password that reuses very few distinct characters
+ * ("aabbccddeeff") counts at most twice its number of distinct characters.
+ */
+function effectiveLength(password: string): number {
+  const chars = Array.from(password);
+  const n = chars.length;
+  let blockLength = n;
+  for (let size = 1; size <= n / 2; size++) {
+    if (n % size !== 0) continue;
+    let repeats = true;
+    for (let i = size; i < n; i++) {
+      if (chars[i] !== chars[i - size]) {
+        repeats = false;
+        break;
+      }
+    }
+    if (repeats) {
+      blockLength = size;
+      break;
+    }
+  }
+  const distinct = new Set(chars).size;
+  return Math.min(blockLength, Math.max(distinct * 2, 1));
+}
+
 function estimatePoolSize(password: string): number {
   let pool = 0;
   if (/[a-z]/.test(password)) pool += 26;
@@ -64,7 +93,7 @@ export function evaluatePassword(password: string): StrengthResult {
   }
 
   const poolSize = estimatePoolSize(password);
-  let entropyBits = password.length * Math.log2(poolSize);
+  let entropyBits = effectiveLength(password) * Math.log2(poolSize);
 
   const feedback: string[] = [];
   const lower = password.toLowerCase();
@@ -81,6 +110,9 @@ export function evaluatePassword(password: string): StrengthResult {
   if (hasRepeatedRun(password)) {
     entropyBits *= 0.7;
     feedback.push("Avoid repeating the same character multiple times in a row.");
+  }
+  if (effectiveLength(password) < Array.from(password).length) {
+    feedback.push("Repeated characters or a repeated pattern add very little strength — the score counts them only once.");
   }
   if (!criteria.minLength12) {
     feedback.push("Use at least 12 characters for meaningfully stronger security.");
@@ -116,11 +148,41 @@ export function evaluatePassword(password: string): StrengthResult {
   return { score, label, entropyBits, criteria, feedback };
 }
 
-const GENERATOR_CHARSET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+";
+const UPPER = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+const LOWER = "abcdefghijkmnopqrstuvwxyz";
+const DIGITS = "23456789";
+const SYMBOLS = "!@#$%^&*-_=+";
+const GENERATOR_CHARSET = UPPER + LOWER + DIGITS + SYMBOLS;
 
-/** Generates a cryptographically random password using the browser's Web Crypto API. Client-only. */
+/** A random whole number from 0 to max - 1 from the Web Crypto API, without modulo bias. */
+function randomInt(max: number): number {
+  const limit = Math.floor(0x100000000 / max) * max;
+  const buffer = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buffer);
+  } while (buffer[0] >= limit);
+  return buffer[0] % max;
+}
+
+function hasAllCharacterTypes(value: string): boolean {
+  return (
+    /[A-Z]/.test(value) && /[a-z]/.test(value) && /[0-9]/.test(value) && /[^A-Za-z0-9]/.test(value)
+  );
+}
+
+/**
+ * Generates a cryptographically random password using the browser's Web Crypto API. Client-only.
+ * From 4 characters up, the result always contains an uppercase letter, a lowercase letter, a digit
+ * and a symbol, because many sites reject passwords that lack one of them. It does this by drawing
+ * a fresh random password until one has all four types, so every valid password is equally likely
+ * and no character is favoured (at 16 characters this costs about a quarter of a bit of strength).
+ */
 export function generateStrongPassword(length = 16): string {
-  const values = new Uint32Array(length);
-  crypto.getRandomValues(values);
-  return Array.from(values, (v) => GENERATOR_CHARSET[v % GENERATOR_CHARSET.length]).join("");
+  const size = Math.round(clampNum(length, 1, 256));
+  let candidate = "";
+  for (let attempt = 0; attempt < 10000; attempt++) {
+    candidate = Array.from({ length: size }, () => GENERATOR_CHARSET[randomInt(GENERATOR_CHARSET.length)]).join("");
+    if (size < 4 || hasAllCharacterTypes(candidate)) return candidate;
+  }
+  return candidate;
 }

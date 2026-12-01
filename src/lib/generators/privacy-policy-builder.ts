@@ -58,7 +58,7 @@ export function buildPrivacyPolicyText(input: PrivacyPolicyInput): string {
   sections.push(`Effective date: ${today()}`);
   sections.push("");
   sections.push(
-    `This Privacy Policy explains how ${name} ("we," "us," or "our") collects, uses, and shares information when you visit ${url}. By using this site, you agree to the practices described below.`
+    `This Privacy Policy explains how ${name} ("we," "us," or "our") collects, uses, and shares information when you visit ${url}. This policy describes those practices.`
   );
 
   sections.push("");
@@ -70,12 +70,23 @@ export function buildPrivacyPolicyText(input: PrivacyPolicyInput): string {
   collected.push("Standard technical information such as your IP address, browser type, device type, and pages visited");
   sections.push(collected.map((line) => `- ${line}`).join("\n"));
 
-  if (input.usesCookies) {
+  // Analytics and advertising services normally use cookies or similar technologies, so the cookie
+  // section is included whenever any of the three is switched on, and only names the purposes that apply.
+  if (input.usesCookies || input.usesAnalytics || input.usesAdvertising) {
+    const purposes: string[] = [];
+    if (input.usesCookies) purposes.push("operate the site and remember your preferences");
+    if (input.usesAnalytics) purposes.push("measure how the site is used (see Analytics below)");
+    if (input.usesAdvertising) purposes.push("show and measure advertising (see Advertising below)");
     sections.push("");
     sections.push("COOKIES");
     sections.push(
-      `We use cookies and similar technologies to operate the site, remember your preferences, and — where applicable — support analytics and advertising as described below. You can control cookies through your browser settings, though disabling them may affect how the site functions.`
+      `We use cookies and similar technologies to ${purposes.join(", and to ")}. You can control cookies through your browser settings, though disabling them may affect how the site functions.`
     );
+    if (input.servesEu) {
+      sections.push(
+        `[EU/UK visitors: where the law requires it, ask for consent before any non-essential cookies are set (for example with a cookie banner), and describe here how visitors give and withdraw that consent.]`
+      );
+    }
   }
 
   if (input.usesAnalytics) {
@@ -128,7 +139,11 @@ export function buildPrivacyPolicyText(input: PrivacyPolicyInput): string {
 
   sections.push("");
   sections.push("CHILDREN'S PRIVACY");
-  sections.push(`This site is not directed at children under 13, and we do not knowingly collect personal information from children under 13.`);
+  sections.push(
+    input.servesEu
+      ? `This site is not directed at children under 13 (or under the higher age set by the law of your country, which is up to 16 in some EU countries), and we do not knowingly collect personal information from children below that age.`
+      : `This site is not directed at children under 13, and we do not knowingly collect personal information from children under 13.`
+  );
 
   sections.push("");
   sections.push("CHANGES TO THIS POLICY");

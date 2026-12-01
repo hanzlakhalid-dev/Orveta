@@ -14,6 +14,7 @@ import {
   frameworkBaselines,
   frameworkOrder,
   combinePolicies,
+  policyConflictNotes,
   buildPolicyText,
   type ComplianceFramework,
 } from "@/lib/generators/password-policy";
@@ -28,6 +29,7 @@ export function PasswordPolicyBuilderTool() {
   }
 
   const policy = combinePolicies(selected);
+  const conflictNotes = policyConflictNotes(selected);
   const policyText = policy ? buildPolicyText(policy, companyName) : "";
 
   function handleDownload() {
@@ -111,6 +113,12 @@ export function PasswordPolicyBuilderTool() {
                   Download .txt
                 </Button>
               </div>
+              {conflictNotes.map((note) => (
+                <div key={note} className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+                  <p className="text-xs leading-relaxed text-muted-foreground">{note}</p>
+                </div>
+              ))}
               <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
                 <p className="text-xs leading-relaxed text-muted-foreground">

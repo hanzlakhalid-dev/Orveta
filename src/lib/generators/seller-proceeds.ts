@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface SellerProceedsInput {
   salePrice: number;
   mortgagePayoff: number;
@@ -29,7 +31,19 @@ export interface SellerProceedsResult {
   netProceeds: number;
 }
 
-export function calculateSellerProceeds(input: SellerProceedsInput): SellerProceedsResult {
+export function calculateSellerProceeds(rawInput: SellerProceedsInput): SellerProceedsResult {
+  const money = (v: number) => clampNum(v, 0, 1e12);
+  const percent = (v: number) => clampNum(v, 0, 100);
+  const input: SellerProceedsInput = {
+    ...rawInput,
+    salePrice: money(rawInput.salePrice),
+    mortgagePayoff: money(rawInput.mortgagePayoff),
+    agentCommissionPercent: percent(rawInput.agentCommissionPercent),
+    transferTaxPercent: percent(rawInput.transferTaxPercent),
+    titleAndEscrowFees: money(rawInput.titleAndEscrowFees),
+    sellerConcessions: money(rawInput.sellerConcessions),
+    repairCredits: money(rawInput.repairCredits),
+  };
   const commissionAmount = input.salePrice * (input.agentCommissionPercent / 100);
   const transferTaxAmount = input.salePrice * (input.transferTaxPercent / 100);
 

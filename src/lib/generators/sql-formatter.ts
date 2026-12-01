@@ -1,4 +1,5 @@
 const KEYWORDS = new Set([
+  "WITH", "RECURSIVE",
   "SELECT", "FROM", "WHERE", "AND", "OR", "NOT", "IN", "IS", "NULL", "AS", "ON",
   "JOIN", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS",
   "GROUP", "BY", "ORDER", "HAVING", "LIMIT", "OFFSET",
@@ -11,6 +12,7 @@ const KEYWORDS = new Set([
 
 /** Multi-word clause starters, longest first so e.g. "LEFT OUTER JOIN" matches before "LEFT JOIN". */
 const CLAUSE_STARTERS: string[][] = [
+  ["WITH"], // only treated as a clause start at the beginning of a statement (see buildLines)
   ["LEFT", "OUTER", "JOIN"], ["RIGHT", "OUTER", "JOIN"], ["FULL", "OUTER", "JOIN"],
   ["LEFT", "JOIN"], ["RIGHT", "JOIN"], ["INNER", "JOIN"], ["FULL", "JOIN"], ["CROSS", "JOIN"],
   ["GROUP", "BY"], ["ORDER", "BY"], ["INSERT", "INTO"], ["DELETE", "FROM"], ["UNION", "ALL"],
@@ -21,25 +23,60 @@ const CLAUSE_STARTERS: string[][] = [
 interface Token {
   text: string;
   isString: boolean;
+  /** A quote that is never closed. The rest of its line is kept as typed, so no character is lost. */
+  isUnterminated: boolean;
   // Line comments (starting with two dashes) and block comments. Treated like quoted text: never reformatted or capitalised.
   isComment: boolean;
   precededBySpace: boolean;
 }
 
-const TOKEN_RE = /--[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|[(),;]|[^\s(),;'"`]+/g;
+/**
+ * Builds the pattern that splits SQL into pieces. Quoted text, comments and $$ blocks are kept whole.
+ * Some databases (MySQL) allow a backslash to escape a quote inside text ('it\\'s'); in standard SQL a
+ * backslash is an ordinary character ('C:\\'), so the pattern is built both ways.
+ */
+function buildTokenRegex(backslashEscapes: boolean): RegExp {
+  const single = backslashEscapes ? String.raw`'(?:[^'\\]|\\[\s\S]|'')*'` : String.raw`'(?:[^']|'')*'`;
+  const double = backslashEscapes ? String.raw`"(?:[^"\\]|\\[\s\S])*"` : String.raw`"(?:[^"]|"")*"`;
+  const backtick = String.raw`\`[^\`]*\``;
+  const dollar = String.raw`\$([A-Za-z_]\w*)?\$[\s\S]*?\$\1\$`;
+  const parts = [
+    String.raw`--[^\n]*`,
+    String.raw`\/\*[\s\S]*?\*\/`,
+    dollar,
+    single,
+    double,
+    backtick,
+    String.raw`('[^\n]*|"[^\n]*|\`[^\n]*)`, // a quote that is never closed: keep the rest of the line
+    String.raw`[(),;]`,
+    String.raw`[^\s(),;'"\`]+`,
+  ];
+  return new RegExp(parts.join("|"), "g");
+}
 
-function tokenize(sql: string): Token[] {
+function tokenizeWith(sql: string, backslashEscapes: boolean): Token[] {
   const tokens: Token[] = [];
-  TOKEN_RE.lastIndex = 0;
+  const re = buildTokenRegex(backslashEscapes);
   let m: RegExpExecArray | null;
-  while ((m = TOKEN_RE.exec(sql)) !== null) {
+  while ((m = re.exec(sql)) !== null) {
     const text = m[0];
     const isComment = text.startsWith("--") || text.startsWith("/*");
-    const isString = isComment || /^['"`]/.test(text);
+    const isUnterminated = m[2] !== undefined;
+    const isString = isComment || isUnterminated || /^(['"`]|\$[A-Za-z_]*\$)/.test(text);
     const precededBySpace = m.index === 0 || /\s/.test(sql[m.index - 1]);
-    tokens.push({ text, isString, isComment, precededBySpace });
+    tokens.push({ text, isString, isUnterminated, isComment, precededBySpace });
   }
   return tokens;
+}
+
+function tokenize(sql: string): Token[] {
+  const withBackslash = tokenizeWith(sql, true);
+  if (!withBackslash.some((t) => t.isUnterminated)) return withBackslash;
+  // Reading a backslash as an escape left a quote open: try the standard-SQL reading instead.
+  const standard = tokenizeWith(sql, false);
+  return standard.filter((t) => t.isUnterminated).length < withBackslash.filter((t) => t.isUnterminated).length
+    ? standard
+    : withBackslash;
 }
 
 function buildLines(raw: string, compact = false): string[] {
@@ -87,6 +124,9 @@ function buildLines(raw: string, compact = false): string[] {
       for (const phrase of CLAUSE_STARTERS) {
         if (i + phrase.length > tokens.length) continue;
         let ok = true;
+        // WITH starts a clause only at the beginning of a statement; elsewhere it is part of a larger
+        // phrase (WITH (NOLOCK), timestamp WITH TIME ZONE) and must stay on the same line.
+        if (phrase[0] === "WITH" && current.trim().length > 0) continue;
         for (let k = 0; k < phrase.length; k++) {
           const tk = tokens[i + k];
           if (tk.isString || tk.text.toUpperCase() !== phrase[k]) {

@@ -1,3 +1,5 @@
+import { toWebUrl } from "./web-address";
+
 export interface UtmInput {
   url: string;
   source: string;
@@ -30,23 +32,11 @@ export const utmPresets: UtmPreset[] = [
   { label: "Newsletter / Email", source: "newsletter", medium: "email" },
 ];
 
-function ensureProtocol(rawUrl: string): string {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return trimmed;
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-}
 
 /** Builds a full UTM-tagged URL, or null if the base URL isn't valid. */
 export function buildUtmUrl(input: UtmInput): string | null {
-  const base = ensureProtocol(input.url);
-  if (!base) return null;
-
-  let parsed: URL;
-  try {
-    parsed = new URL(base);
-  } catch {
-    return null;
-  }
+  const parsed = toWebUrl(input.url);
+  if (!parsed) return null;
 
   const params: [string, string][] = [
     ["utm_source", input.source.trim()],

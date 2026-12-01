@@ -49,19 +49,37 @@ export function minifyJson(value: JsonValue): string {
   return JSON.stringify(value);
 }
 
+/** Counts every key in every object. Uses a loop instead of recursion so very deep or very large data can't crash the page. */
 export function countKeys(value: JsonValue): number {
-  if (value === null || typeof value !== "object") return 0;
-  if (Array.isArray(value)) {
-    return value.reduce<number>((total, item) => total + countKeys(item), 0);
+  let total = 0;
+  const stack: JsonValue[] = [value];
+  while (stack.length > 0) {
+    const current = stack.pop() as JsonValue;
+    if (current === null || typeof current !== "object") continue;
+    if (Array.isArray(current)) {
+      for (const item of current) stack.push(item);
+    } else {
+      const keys = Object.keys(current);
+      total += keys.length;
+      for (const key of keys) stack.push((current as Record<string, JsonValue>)[key]);
+    }
   }
-  return Object.keys(value).length + Object.values(value).reduce<number>((total, child) => total + countKeys(child), 0);
+  return total;
 }
 
+/** How many levels of arrays and objects are nested. Uses a loop, so very deep or very large data can't crash the page. */
 export function maxDepth(value: JsonValue): number {
-  if (value === null || typeof value !== "object") return 0;
-  const children = Array.isArray(value) ? value : Object.values(value);
-  if (children.length === 0) return 1;
-  return 1 + Math.max(...children.map((child) => maxDepth(child as JsonValue)));
+  let deepest = 0;
+  const stack: Array<{ node: JsonValue; depth: number }> = [{ node: value, depth: 0 }];
+  while (stack.length > 0) {
+    const { node, depth } = stack.pop() as { node: JsonValue; depth: number };
+    if (node === null || typeof node !== "object") continue;
+    const level = depth + 1;
+    if (level > deepest) deepest = level;
+    const children = Array.isArray(node) ? node : Object.values(node);
+    for (const child of children) stack.push({ node: child as JsonValue, depth: level });
+  }
+  return deepest;
 }
 
 export const sampleJson = `{

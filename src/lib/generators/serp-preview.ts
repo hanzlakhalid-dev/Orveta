@@ -25,7 +25,13 @@ export function parseDisplayUrl(rawUrl: string): ParsedUrl {
   const trimmed = rawUrl.trim();
   if (!trimmed) return { domain: "example.com", breadcrumb: "example.com" };
 
-  const cleaned = trimmed.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+  // Google's breadcrumb shows only the site and the folders: no scheme, login details, port-free host,
+  // query string or #fragment.
+  const cleaned = trimmed
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//i, "")
+    .replace(/[?#][\s\S]*$/, "")
+    .replace(/^[^/@]*@/, "")
+    .replace(/^www\./i, "");
   const [domain, ...pathParts] = cleaned.split("/").filter(Boolean);
   const path = pathParts.map((part) => part.replace(/[-_]/g, " ")).filter(Boolean);
   const breadcrumb = [domain, ...path].join(" \u203a ");

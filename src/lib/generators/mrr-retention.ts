@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface MrrInput {
   startingMrr: number;
   newMrr: number;
@@ -25,7 +27,11 @@ export interface MrrResults {
 }
 
 export function calculateMrrMetrics(input: MrrInput): MrrResults {
-  const { startingMrr, newMrr, expansionMrr, contractionMrr, churnedMrr } = input;
+  const startingMrr = clampNum(input.startingMrr, 0, 1e13);
+  const newMrr = clampNum(input.newMrr, 0, 1e13);
+  const expansionMrr = clampNum(input.expansionMrr, 0, 1e13);
+  const contractionMrr = clampNum(input.contractionMrr, 0, 1e13);
+  const churnedMrr = clampNum(input.churnedMrr, 0, 1e13);
 
   const netNewMrr = newMrr + expansionMrr - contractionMrr - churnedMrr;
   const endingMrr = startingMrr + netNewMrr;

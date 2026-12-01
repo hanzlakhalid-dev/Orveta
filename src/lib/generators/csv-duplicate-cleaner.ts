@@ -7,21 +7,29 @@ export interface CsvData {
   shorterRowCount: number;
   /** Set when the header looks semicolon- or tab-separated, which this tool does not read. */
   delimiterHint: "semicolon" | "tab" | null;
+  /** True when a quoted value was opened but never closed, so the rest of the file was read as one value. */
+  unterminatedQuote: boolean;
 }
 
-/** Parses CSV text (RFC-4180-ish: quoted fields, escaped "" quotes, commas/newlines inside quotes). */
+/**
+ * Parses CSV text (RFC 4180): quoted fields, escaped "" quotes, commas and line breaks inside quotes.
+ * A quote mark only opens a quoted value at the very start of a value; anywhere else (for example the
+ * inch mark in 5") it is an ordinary character.
+ */
 export function parseCsv(text: string): CsvData {
   text = text.replace(/^\uFEFF/, ""); // byte-order mark added by some spreadsheet exports
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
   let inQuotes = false;
+  let fieldStarted = false;
   let i = 0;
   const n = text.length;
 
   const pushField = () => {
     row.push(field);
     field = "";
+    fieldStarted = false;
   };
   const pushRow = () => {
     pushField();
@@ -46,8 +54,9 @@ export function parseCsv(text: string): CsvData {
       i++;
       continue;
     }
-    if (ch === '"') {
+    if (ch === '"' && !fieldStarted) {
       inQuotes = true;
+      fieldStarted = true;
       i++;
       continue;
     }
@@ -66,12 +75,14 @@ export function parseCsv(text: string): CsvData {
       continue;
     }
     field += ch;
+    fieldStarted = true;
     i++;
   }
+  const unterminatedQuote = inQuotes;
   if (field !== "" || row.length > 0) pushRow();
 
   const nonEmpty = rows.filter((r) => !(r.length === 1 && r[0] === ""));
-  if (nonEmpty.length === 0) return { headers: [], rows: [], longerRowCount: 0, shorterRowCount: 0, delimiterHint: null };
+  if (nonEmpty.length === 0) return { headers: [], rows: [], longerRowCount: 0, shorterRowCount: 0, delimiterHint: null, unterminatedQuote };
 
   const [headers, ...dataRows] = nonEmpty;
   const width = headers.length;
@@ -93,7 +104,7 @@ export function parseCsv(text: string): CsvData {
     else if (headers[0].includes("\t")) delimiterHint = "tab";
   }
 
-  return { headers, rows: normalized, longerRowCount, shorterRowCount, delimiterHint };
+  return { headers, rows: normalized, longerRowCount, shorterRowCount, delimiterHint, unterminatedQuote };
 }
 
 function csvEscape(value: string): string {

@@ -36,8 +36,31 @@ function formatXml(xml: string): string {
   return formatted.trim();
 }
 
+/**
+ * Cleans up what people paste: an "Authorization: Bearer " prefix, surrounding quote marks, a form body
+ * such as SAMLResponse=...&RelayState=..., and percent-encoding (%3D, %2B) copied from a web address.
+ * All spaces and line breaks are removed.
+ */
+export function cleanTokenInput(input: string): string {
+  let text = input.trim();
+  text = text.replace(/^(?:authorization\s*:\s*)?bearer\s+/i, "");
+  if (text.length >= 2 && (text[0] === '"' || text[0] === "'") && text[text.length - 1] === text[0]) {
+    text = text.slice(1, -1);
+  }
+  const form = /^(?:SAMLResponse|SAMLRequest)=([^&\s]*)/i.exec(text);
+  if (form) text = form[1];
+  if (/%[0-9A-Fa-f]{2}/.test(text)) {
+    try {
+      text = decodeURIComponent(text);
+    } catch {
+      // not valid percent-encoding: keep the text as pasted
+    }
+  }
+  return text.replace(/\s/g, "");
+}
+
 export function detectType(input: string): DecodedType {
-  const trimmed = input.trim().replace(/\s/g, "");
+  const trimmed = cleanTokenInput(input);
   if (!trimmed) return "unknown";
 
   if (/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/.test(trimmed)) return "jwt";
@@ -63,7 +86,7 @@ export interface JwtResult {
 }
 
 export function decodeJwt(token: string): JwtResult | null {
-  const parts = token.trim().replace(/\s/g, "").split(".");
+  const parts = cleanTokenInput(token).split(".");
   if (parts.length < 2) return null;
   try {
     const headerObj = JSON.parse(base64UrlDecode(parts[0]));
@@ -81,7 +104,7 @@ export function decodeJwt(token: string): JwtResult | null {
 
 export function decodeSaml(input: string): string | null {
   try {
-    const xml = base64Decode(input.trim().replace(/\s/g, ""));
+    const xml = base64Decode(cleanTokenInput(input));
     if (!xml.trim().startsWith("<")) return null;
     return formatXml(xml);
   } catch {
@@ -91,10 +114,13 @@ export function decodeSaml(input: string): string | null {
 
 /** Formats a Unix timestamp claim (exp, iat, nbf) as a readable date, if present and numeric. */
 export function formatClaimTimestamp(value: unknown): string | null {
-  if (typeof value !== "number") return null;
-  const date = new Date(value * 1000);
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  // JWT times are in seconds. A value this large (13 digits) can only be milliseconds.
+  const isMilliseconds = Math.abs(value) >= 1e11;
+  const date = new Date(isMilliseconds ? value : value * 1000);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  const text = date.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  return isMilliseconds ? `${text} (read as milliseconds)` : text;
 }
 
 export const sampleJwt =

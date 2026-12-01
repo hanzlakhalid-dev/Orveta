@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface CampaignInput {
   adSpend: number;
   impressions: number;
@@ -26,11 +28,11 @@ export interface CampaignResults {
 }
 
 export function calculateCampaign(input: CampaignInput): CampaignResults {
-  const adSpend = Math.max(input.adSpend, 0);
-  const impressions = Math.max(input.impressions, 0);
-  const ctr = Math.max(input.ctr, 0);
-  const conversionRate = Math.max(input.conversionRate, 0);
-  const aov = Math.max(input.aov, 0);
+  const adSpend = clampNum(input.adSpend, 0, 1e12);
+  const impressions = clampNum(input.impressions, 0, 1e13);
+  const ctr = clampNum(input.ctr, 0, 100);
+  const conversionRate = clampNum(input.conversionRate, 0, 100);
+  const aov = clampNum(input.aov, 0, 1e9);
 
   const cpm = impressions > 0 ? (adSpend / impressions) * 1000 : 0;
   const clicks = impressions * (ctr / 100);

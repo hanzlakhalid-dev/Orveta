@@ -30,7 +30,7 @@ export function extractMatches(logText: string, pattern: string, caseInsensitive
     return { success: false, error, columns: [], rows: [], totalLines: lines.length, matchedLines: 0 };
   }
 
-  const namedGroupNames = extractGroupNames(pattern);
+  const namedGroupNames = extractGroupNames(pattern, caseInsensitive);
   const rows: Record<string, string>[] = [];
   let matchedLines = 0;
   let maxNumberedGroups = 0;
@@ -69,7 +69,15 @@ export function extractMatches(logText: string, pattern: string, caseInsensitive
   return { success: true, columns, rows: normalized, totalLines: lines.length, matchedLines };
 }
 
-function extractGroupNames(pattern: string): string[] {
+function extractGroupNames(pattern: string, caseInsensitive = false): string[] {
+  // Ask the regular expression itself which named groups it has. Adding an empty alternative makes it
+  // match the empty text, and the groups object then lists every named group in order.
+  try {
+    const probe = new RegExp(`(?:${pattern})|`, caseInsensitive ? "i" : "").exec("");
+    if (probe) return Object.keys(probe.groups ?? {});
+  } catch {
+    // fall through to the text scan below
+  }
   const names: string[] = [];
   const re = /\(\?<([a-zA-Z_$][a-zA-Z0-9_$]*)>/g;
   let m: RegExpExecArray | null;
@@ -78,14 +86,25 @@ function extractGroupNames(pattern: string): string[] {
 }
 
 function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
+  if (/[",\n\r]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
   return value;
 }
 
-export function toCsv(columns: string[], rows: Record<string, string>[]): string {
+/**
+ * Spreadsheet programs run a cell that starts with = + - or @ as a formula. Log lines can contain text
+ * chosen by an attacker (a user-agent string, for example), so with protection on, such a cell gets a
+ * leading apostrophe. Plain numbers such as -5 or +3.2 are left alone.
+ */
+function protectFormula(value: string): string {
+  if (/^[+-]?\d+(\.\d+)?$/.test(value)) return value;
+  return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
+}
+
+export function toCsv(columns: string[], rows: Record<string, string>[], protectFormulas = false): string {
   if (columns.length === 0) return "";
-  const header = columns.map(csvEscape).join(",");
-  const body = rows.map((row) => columns.map((col) => csvEscape(row[col] ?? "")).join(","));
+  const cell = (value: string) => csvEscape(protectFormulas ? protectFormula(value) : value);
+  const header = columns.map(cell).join(",");
+  const body = rows.map((row) => columns.map((col) => cell(row[col] ?? "")).join(","));
   return [header, ...body].join("\n");
 }
 

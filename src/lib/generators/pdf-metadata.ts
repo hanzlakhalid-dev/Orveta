@@ -23,6 +23,31 @@ export interface PdfInspection {
   mayBeIncomplete: boolean;
 }
 
+/** Files larger than this are not scanned: the whole file is read into the browser's memory as text. */
+export const MAX_PDF_BYTES = 100 * 1024 * 1024;
+
+/**
+ * False when the scan found no pages because the file keeps its page information in compressed object
+ * streams. The page count and sizes are then unknown, which is different from "zero pages".
+ */
+export function arePagesReadable(inspection: PdfInspection): boolean {
+  return !(inspection.mayBeIncomplete && inspection.pageCount === 0);
+}
+
+/** The result shown for a file the tool refuses or fails to read. */
+export function unreadableFileResult(fileSizeBytes: number, error: string): PdfInspection {
+  return {
+    valid: false,
+    error,
+    fileSizeBytes,
+    pageCount: 0,
+    detectedBoxCount: 0,
+    sizeGroups: [],
+    colorSpaces: [],
+    mayBeIncomplete: false,
+  };
+}
+
 /** Converts raw bytes to a Latin-1 string, chunked so huge files don't overflow the call stack. */
 function bytesToLatin1String(bytes: Uint8Array): string {
   let result = "";

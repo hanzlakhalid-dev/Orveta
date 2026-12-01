@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export type PodcastFormat = "mp3" | "aac" | "wav";
 export type ChannelLayout = "mono" | "stereo";
 
@@ -36,7 +38,17 @@ export const bitratePresets: BitratePreset[] = [
   { kbps: 320, label: "320 kbps — maximum MP3 quality" },
 ];
 
-export function estimatePodcastFileSize(input: PodcastSizeInput): PodcastSizeResult | null {
+export function estimatePodcastFileSize(rawInput: PodcastSizeInput): PodcastSizeResult | null {
+  const input: PodcastSizeInput = {
+    ...rawInput,
+    hours: clampNum(rawInput.hours, 0, 10000),
+    minutes: clampNum(rawInput.minutes, 0, 600000),
+    seconds: clampNum(rawInput.seconds, 0, 36000000),
+    bitrateKbps: clampNum(rawInput.bitrateKbps, 0, 10000),
+    sampleRateHz: clampNum(rawInput.sampleRateHz, 0, 384000),
+    bitDepth: clampNum(rawInput.bitDepth, 0, 64),
+    downloadsPerEpisode: clampNum(rawInput.downloadsPerEpisode, 0, 1e12),
+  };
   const totalSeconds = input.hours * 3600 + input.minutes * 60 + input.seconds;
   if (totalSeconds <= 0) return null;
 

@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface MarginInput {
   salesPrice: number;
   cogs: number;
@@ -23,7 +25,20 @@ export interface UnitEconomics {
   grossMarginPercent: number;
 }
 
-export function calculateUnitEconomics(input: MarginInput): UnitEconomics {
+export function sanitizeMarginInput(raw: MarginInput): MarginInput {
+  return {
+    ...raw,
+    salesPrice: clampNum(raw.salesPrice, 0, 1e9),
+    cogs: clampNum(raw.cogs, 0, 1e9),
+    shippingCost: clampNum(raw.shippingCost, 0, 1e9),
+    packagingCost: clampNum(raw.packagingCost, 0, 1e9),
+    paymentFeePercent: clampNum(raw.paymentFeePercent, 0, 100),
+    paymentFeeFixed: clampNum(raw.paymentFeeFixed, 0, 1e6),
+  };
+}
+
+export function calculateUnitEconomics(rawInput: MarginInput): UnitEconomics {
+  const input = sanitizeMarginInput(rawInput);
   const paymentFeeAmount = input.salesPrice * (input.paymentFeePercent / 100) + input.paymentFeeFixed;
   const totalCostPerUnit = input.cogs + input.shippingCost + input.packagingCost + paymentFeeAmount;
   const grossProfitPerUnit = input.salesPrice - totalCostPerUnit;
@@ -42,7 +57,8 @@ export interface MatrixRow {
 /** Default margin scenarios shown in the matrix: break-even, then three profit targets. */
 export const marginTargets = [0, 10, 20, 30];
 
-export function buildMarginMatrix(input: MarginInput): MatrixRow[] {
+export function buildMarginMatrix(rawInput: MarginInput): MatrixRow[] {
+  const input = sanitizeMarginInput(rawInput);
   const { grossProfitPerUnit } = calculateUnitEconomics(input);
 
   return marginTargets.map((targetMarginPercent) => {

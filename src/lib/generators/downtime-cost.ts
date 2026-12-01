@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface DowntimeInput {
   hourlyTransactions: number;
   avgOrderValue: number;
@@ -27,7 +29,16 @@ export interface DowntimeResult {
   costPerMinute: number;
 }
 
-export function calculateDowntimeCost(input: DowntimeInput): DowntimeResult {
+export function calculateDowntimeCost(rawInput: DowntimeInput): DowntimeResult {
+  const input: DowntimeInput = {
+    ...rawInput,
+    hourlyTransactions: clampNum(rawInput.hourlyTransactions, 0, 1e9),
+    avgOrderValue: clampNum(rawInput.avgOrderValue, 0, 1e9),
+    conversionImpactPercent: clampNum(rawInput.conversionImpactPercent, 0, 100),
+    employeesIdled: clampNum(rawInput.employeesIdled, 0, 1e7),
+    avgHourlyWage: clampNum(rawInput.avgHourlyWage, 0, 1e6),
+    outageMinutes: clampNum(rawInput.outageMinutes, 0, 525600),
+  };
   const revenueLossPerHour =
     input.hourlyTransactions * input.avgOrderValue * (input.conversionImpactPercent / 100);
   const laborCostPerHour = input.employeesIdled * input.avgHourlyWage;

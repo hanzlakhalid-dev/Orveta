@@ -21,9 +21,12 @@ import {
   newExpenseEntry,
   getMileageRate,
   calculateMileageDeduction,
+  expenseEntryAmount,
+  expenseEntryDeduction,
+  isMileageDateCovered,
+  mileageEntryDeduction,
   calculateExpenseDeduction,
   expenseCategoryLabels,
-  expenseDeductiblePercent,
   type MileageEntry,
   type ExpenseEntry,
   type ExpenseCategory,
@@ -50,7 +53,7 @@ export function TaxDeductionEstimatorTool() {
   const mileageDeduction = calculateMileageDeduction(mileageEntries);
   const totalMiles = mileageEntries.reduce((sum, e) => sum + (Number(e.miles) || 0), 0);
   const expenseDeduction = calculateExpenseDeduction(expenseEntries);
-  const totalExpenses = expenseEntries.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  const totalExpenses = expenseEntries.reduce((sum, e) => sum + expenseEntryAmount(e), 0);
   const grandTotal = mileageDeduction + expenseDeduction;
 
   function summaryText() {
@@ -89,7 +92,8 @@ export function TaxDeductionEstimatorTool() {
           </div>
           {mileageEntries.map((entry) => {
             const rate = getMileageRate(entry.date);
-            const entryDeduction = (Number(entry.miles) || 0) * rate;
+            const entryDeduction = mileageEntryDeduction(entry);
+            const rateCovered = isMileageDateCovered(entry.date);
             return (
               <div key={entry.id} className="grid grid-cols-12 items-center gap-3">
                 <Input
@@ -126,6 +130,13 @@ export function TaxDeductionEstimatorTool() {
                 <p className="col-span-12 -mt-1 pl-1 text-[11px] text-muted-foreground sm:col-span-12">
                   Rate applied: {formatCurrency(rate, "USD")}/mile
                 </p>
+                {!rateCovered && (
+                  <p className="col-span-12 -mt-1 pl-1 text-[11px] text-spark sm:col-span-12">
+                    This tool only holds IRS rates for 2025 and 2026. For this date it uses the latest rate it has
+                    (the 2026 July to December rate), which may not be the correct rate. Check the IRS rate for
+                    that year.
+                  </p>
+                )}
               </div>
             );
           })}
@@ -145,8 +156,7 @@ export function TaxDeductionEstimatorTool() {
         </CardHeader>
         <CardContent className="space-y-3">
           {expenseEntries.map((entry) => {
-            const deductiblePercent = expenseDeductiblePercent[entry.category];
-            const entryDeduction = (Number(entry.amount) || 0) * (deductiblePercent / 100);
+            const entryDeduction = expenseEntryDeduction(entry);
             return (
               <div key={entry.id} className="grid grid-cols-12 items-center gap-3">
                 <div className="col-span-12 sm:col-span-4">

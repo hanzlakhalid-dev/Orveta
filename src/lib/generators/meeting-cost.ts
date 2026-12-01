@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface MeetingCostInput {
   attendees: number;
   hourlyWage: number;
@@ -5,19 +7,19 @@ export interface MeetingCostInput {
 
 /** Cost accrued so far, given elapsed milliseconds. */
 export function calculateMeetingCost(input: MeetingCostInput, elapsedMs: number): number {
-  const attendees = Math.max(input.attendees, 0);
-  const hourlyWage = Math.max(input.hourlyWage, 0);
-  const hoursElapsed = elapsedMs / 3_600_000;
+  const attendees = clampNum(input.attendees, 0, 100000);
+  const hourlyWage = clampNum(input.hourlyWage, 0, 1e6);
+  const hoursElapsed = clampNum(elapsedMs, 0, 1e12) / 3_600_000;
   return attendees * hourlyWage * hoursElapsed;
 }
 
 /** Combined cost-per-minute across every attendee, used for the "burn rate" stat. */
 export function costPerMinute(input: MeetingCostInput): number {
-  return (Math.max(input.attendees, 0) * Math.max(input.hourlyWage, 0)) / 60;
+  return (clampNum(input.attendees, 0, 100000) * clampNum(input.hourlyWage, 0, 1e6)) / 60;
 }
 
 export function costPerHour(input: MeetingCostInput): number {
-  return Math.max(input.attendees, 0) * Math.max(input.hourlyWage, 0);
+  return clampNum(input.attendees, 0, 100000) * clampNum(input.hourlyWage, 0, 1e6);
 }
 
 /** Formats elapsed milliseconds as H:MM:SS (or M:SS under an hour). */

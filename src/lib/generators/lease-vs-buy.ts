@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface LeaseVsBuyInput {
   equipmentCost: number;
   usefulLifeYears: number;
@@ -35,7 +37,18 @@ export interface LeaseVsBuyResult {
   npvDifference: number;
 }
 
-export function calculateLeaseVsBuy(input: LeaseVsBuyInput): LeaseVsBuyResult {
+export function calculateLeaseVsBuy(rawInput: LeaseVsBuyInput): LeaseVsBuyResult {
+  // Typed values are kept inside sensible ranges (for example, a discount rate of -100% would divide by zero).
+  const input: LeaseVsBuyInput = {
+    ...rawInput,
+    equipmentCost: clampNum(rawInput.equipmentCost, 0, 1e12),
+    monthlyLeasePayment: clampNum(rawInput.monthlyLeasePayment, 0, 1e12),
+    resaleValue: clampNum(rawInput.resaleValue, 0, 1e12),
+    usefulLifeYears: clampNum(rawInput.usefulLifeYears, 0, 100),
+    taxRatePercent: clampNum(rawInput.taxRatePercent, 0, 100),
+    discountRatePercent: clampNum(rawInput.discountRatePercent, 0, 100),
+    analysisPeriodYears: clampNum(rawInput.analysisPeriodYears, 1, 50),
+  };
   const years = Math.max(Math.round(input.analysisPeriodYears), 1);
   const annualDepreciation = input.usefulLifeYears > 0 ? input.equipmentCost / input.usefulLifeYears : 0;
   const depreciationTaxShield = annualDepreciation * (input.taxRatePercent / 100);

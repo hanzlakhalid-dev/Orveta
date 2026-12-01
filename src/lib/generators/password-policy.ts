@@ -67,7 +67,7 @@ export const frameworkBaselines: Record<ComplianceFramework, FrameworkBaseline> 
     lockoutThreshold: 5,
     mfaRequired: true,
     screenBreached: false,
-    note: "HIPAA's Security Rule treats password specifics as \"addressable\" rather than fixed — covered entities set their own reasonable standard, shown here as a common baseline.",
+    note: "HIPAA's Security Rule treats password specifics as \"addressable\" rather than fixed — covered entities set their own reasonable standard, shown here as a common baseline. HIPAA does not currently require multi-factor authentication: a 2025 proposal would require it, but it was not final when this was last checked (December 2026), so the MFA line here is a recommendation, not a current HIPAA rule.",
   },
   pcidss: {
     key: "pcidss",
@@ -112,7 +112,7 @@ export const frameworkBaselines: Record<ComplianceFramework, FrameworkBaseline> 
     lockoutThreshold: 10,
     mfaRequired: true,
     screenBreached: true,
-    note: "NIST's modern guidance deliberately drops forced complexity and periodic rotation in favor of length and breached-password screening.",
+    note: "NIST's modern guidance (SP 800-63B-4, 2025) deliberately drops forced complexity and periodic rotation in favor of length and breached-password screening. It asks for at least 15 characters when a password is the only factor and at least 8 when it is used with multi-factor authentication; this baseline uses 8 and requires MFA.",
   },
 };
 
@@ -193,4 +193,31 @@ export function buildPolicyText(policy: CombinedPolicy, companyName: string): st
     "or legally-reviewed policy. Have your compliance officer, security lead, or auditor review and",
     "adapt it — actual requirements depend on your auditor's assessment of your specific environment.",
   ].join("\n");
+}
+
+/**
+ * Points where the chosen standards pull in opposite directions, shown next to the generated policy.
+ * NIST SP 800-63B advises against forced password changes and forced character-type rules, but several
+ * other baselines here ask for both, and the combined policy always takes the stricter value.
+ */
+export function policyConflictNotes(selected: ComplianceFramework[]): string[] {
+  const notes: string[] = [];
+  if (selected.includes("nist80063b")) {
+    const others = selected.filter((key) => key !== "nist80063b");
+    const rotation = others.filter((key) => frameworkBaselines[key].maxAgeDays !== null);
+    const composition = others.filter((key) => {
+      const b = frameworkBaselines[key];
+      return b.requireUpper || b.requireLower || b.requireNumber || b.requireSpecial;
+    });
+    if (rotation.length > 0 || composition.length > 0) {
+      const names = (keys: ComplianceFramework[]) => keys.map((key) => frameworkBaselines[key].label).join(", ");
+      const parts: string[] = [];
+      if (rotation.length > 0) parts.push(`forced password changes (${names(rotation)})`);
+      if (composition.length > 0) parts.push(`required character types (${names(composition)})`);
+      notes.push(
+        `NIST 800-63B advises against ${parts.join(" and ")}. The policy takes the stricter value, so it will not match NIST on those points. If you want NIST alignment, choose NIST on its own; if you need the other standards, treat the NIST line as a reference only.`
+      );
+    }
+  }
+  return notes;
 }

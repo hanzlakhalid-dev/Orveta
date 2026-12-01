@@ -1,3 +1,5 @@
+import { toWebUrl } from "./web-address";
+
 export interface UrlParam {
   key: string;
   value: string;
@@ -43,6 +45,11 @@ const TRACKING_EXACT = new Set([
   "oly_enc_id",
   "soc_src",
   "soc_trk",
+  "gad_source",
+  "gad_campaignid",
+  "_gl",
+  "li_fat_id",
+  "epik",
 ]);
 
 export function isTrackingParam(key: string): boolean {
@@ -51,20 +58,9 @@ export function isTrackingParam(key: string): boolean {
   return TRACKING_EXACT.has(lower);
 }
 
-function ensureProtocol(rawUrl: string): string {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return trimmed;
-  return /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-}
 
 function toUrl(rawUrl: string): URL | null {
-  const withProtocol = ensureProtocol(rawUrl);
-  if (!withProtocol) return null;
-  try {
-    return new URL(withProtocol);
-  } catch {
-    return null;
-  }
+  return toWebUrl(rawUrl);
 }
 
 /** Parses a URL and lists its query params, flagging which look like tracking params. */

@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 function randomId(): string {
   return Math.random().toString(36).slice(2, 9);
 }
@@ -25,6 +27,11 @@ export function getMileageRate(dateStr: string): number {
   const period = mileageRatePeriods.find((p) => dateStr >= p.startDate && dateStr <= p.endDate);
   if (period) return period.ratePerMile;
   return mileageRatePeriods[mileageRatePeriods.length - 1].ratePerMile;
+}
+
+/** True when the tool holds an IRS rate for this date (2025 and 2026). Other dates fall back to the latest rate. */
+export function isMileageDateCovered(dateStr: string): boolean {
+  return mileageRatePeriods.some((p) => dateStr >= p.startDate && dateStr <= p.endDate);
 }
 
 export interface MileageEntry {
@@ -85,13 +92,24 @@ export function newExpenseEntry(): ExpenseEntry {
   return { id: randomId(), category: "software", description: "", amount: 0 };
 }
 
+/** Deduction for one trip. Miles are kept between 0 and 10 million. */
+export function mileageEntryDeduction(entry: MileageEntry): number {
+  return clampNum(Number(entry.miles), 0, 1e7) * getMileageRate(entry.date);
+}
+
 export function calculateMileageDeduction(entries: MileageEntry[]): number {
-  return entries.reduce((sum, e) => sum + (Number(e.miles) || 0) * getMileageRate(e.date), 0);
+  return entries.reduce((sum, e) => sum + mileageEntryDeduction(e), 0);
+}
+
+/** The amount of one expense line, kept between 0 and 1 trillion. */
+export function expenseEntryAmount(entry: ExpenseEntry): number {
+  return clampNum(Number(entry.amount), 0, 1e12);
+}
+
+export function expenseEntryDeduction(entry: ExpenseEntry): number {
+  return expenseEntryAmount(entry) * (expenseDeductiblePercent[entry.category] / 100);
 }
 
 export function calculateExpenseDeduction(entries: ExpenseEntry[]): number {
-  return entries.reduce(
-    (sum, e) => sum + (Number(e.amount) || 0) * (expenseDeductiblePercent[e.category] / 100),
-    0
-  );
+  return entries.reduce((sum, e) => sum + expenseEntryDeduction(e), 0);
 }

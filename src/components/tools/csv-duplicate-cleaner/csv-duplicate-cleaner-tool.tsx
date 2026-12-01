@@ -125,11 +125,17 @@ export function CsvDuplicateCleanerTool() {
         </CardContent>
       </Card>
 
-      {(parsed.delimiterHint || parsed.longerRowCount > 0 || parsed.shorterRowCount > 0) && (
+      {(parsed.delimiterHint || parsed.unterminatedQuote || parsed.longerRowCount > 0 || parsed.shorterRowCount > 0) && (
         <div className="space-y-2 rounded-lg border border-border bg-secondary/30 p-3 text-sm text-muted-foreground">
           {parsed.delimiterHint && (
             <p>
               This file looks {parsed.delimiterHint}-separated. This tool reads commas only, so every row is treated as a single column.
+            </p>
+          )}
+          {parsed.unterminatedQuote && (
+            <p>
+              A quoted value starts with a quote mark that is never closed, so everything after it was read as one
+              value. Check the file for a stray quote mark at the start of a value, then paste it again.
             </p>
           )}
           {parsed.longerRowCount > 0 && (

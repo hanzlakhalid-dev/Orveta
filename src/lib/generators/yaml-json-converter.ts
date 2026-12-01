@@ -10,22 +10,31 @@ function stripComment(line: string): string {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (inSingle) {
-      if (ch === "'") inSingle = false;
+      if (ch === "'") {
+        if (line[i + 1] === "'") i++; // '' is an escaped quote inside single quotes
+        else inSingle = false;
+      }
       continue;
     }
     if (inDouble) {
-      if (ch === '"' && line[i - 1] !== "\\") inDouble = false;
+      if (ch === "\\") i++; // skip the escaped character, so \\" ends the text but \" does not
+      else if (ch === '"') inDouble = false;
       continue;
     }
-    if (ch === "'") {
+    // A quote only starts a quoted value at the start of a value (after a space, bracket, comma or colon);
+    // an apostrophe inside a word, as in "Bob's", is an ordinary character.
+    const canOpenQuote = i === 0 || /[\s[{,:]/.test(line[i - 1]);
+    if (ch === "'" && canOpenQuote) {
       inSingle = true;
       continue;
     }
-    if (ch === '"') {
+    if (ch === '"' && canOpenQuote) {
       inDouble = true;
       continue;
     }
-    if (ch === "#") return line.slice(0, i);
+    // As in standard YAML, "#" starts a comment only at the start of a line or after a space,
+    // so "abc#123" and "https://example.com/#top" keep their "#".
+    if (ch === "#" && (i === 0 || /\s/.test(line[i - 1]))) return line.slice(0, i);
   }
   return line;
 }
@@ -52,18 +61,23 @@ function findTopLevelColon(content: string): number {
   for (let i = 0; i < content.length; i++) {
     const ch = content[i];
     if (inSingle) {
-      if (ch === "'") inSingle = false;
+      if (ch === "'") {
+        if (content[i + 1] === "'") i++;
+        else inSingle = false;
+      }
       continue;
     }
     if (inDouble) {
-      if (ch === '"' && content[i - 1] !== "\\") inDouble = false;
+      if (ch === "\\") i++;
+      else if (ch === '"') inDouble = false;
       continue;
     }
-    if (ch === "'") {
+    const canOpenQuote = i === 0 || /[\s[{,:]/.test(content[i - 1]);
+    if (ch === "'" && canOpenQuote) {
       inSingle = true;
       continue;
     }
-    if (ch === '"') {
+    if (ch === '"' && canOpenQuote) {
       inDouble = true;
       continue;
     }
@@ -134,20 +148,33 @@ function splitTopLevel(text: string): string[] {
     const ch = text[i];
     if (inSingle) {
       current += ch;
-      if (ch === "'") inSingle = false;
+      if (ch === "'") {
+        if (text[i + 1] === "'") {
+          current += "'";
+          i++;
+        } else {
+          inSingle = false;
+        }
+      }
       continue;
     }
     if (inDouble) {
       current += ch;
-      if (ch === '"' && text[i - 1] !== "\\") inDouble = false;
+      if (ch === "\\" && i + 1 < text.length) {
+        current += text[i + 1];
+        i++;
+      } else if (ch === '"') {
+        inDouble = false;
+      }
       continue;
     }
-    if (ch === "'") {
+    const canOpenQuote = i === 0 || /[\s[{,:]/.test(text[i - 1]);
+    if (ch === "'" && canOpenQuote) {
       inSingle = true;
       current += ch;
       continue;
     }
-    if (ch === '"') {
+    if (ch === '"' && canOpenQuote) {
       inDouble = true;
       current += ch;
       continue;
@@ -281,15 +308,20 @@ function bracketsBalanced(value: string): boolean {
   for (let i = 0; i < value.length; i++) {
     const ch = value[i];
     if (inSingle) {
-      if (ch === "'") inSingle = false;
+      if (ch === "'") {
+        if (value[i + 1] === "'") i++;
+        else inSingle = false;
+      }
       continue;
     }
     if (inDouble) {
-      if (ch === '"' && value[i - 1] !== "\\") inDouble = false;
+      if (ch === "\\") i++;
+      else if (ch === '"') inDouble = false;
       continue;
     }
-    if (ch === "'") inSingle = true;
-    else if (ch === '"') inDouble = true;
+    const canOpenQuote = i === 0 || /[\s[{,:]/.test(value[i - 1]);
+    if (ch === "'" && canOpenQuote) inSingle = true;
+    else if (ch === '"' && canOpenQuote) inDouble = true;
     else if (ch === "[" || ch === "{") depth++;
     else if (ch === "]" || ch === "}") depth--;
     if (depth < 0) return false;

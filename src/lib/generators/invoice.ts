@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export type InvoiceDocType = "invoice" | "receipt";
 
 export interface InvoiceItem {
@@ -83,13 +85,14 @@ export interface InvoiceTotals {
 }
 
 export function calculateInvoiceTotals(form: InvoiceFormState): InvoiceTotals {
+  // Quantities and rates may be negative (credit lines), but are kept within a finite range.
   const subtotal = form.items.reduce(
-    (sum, item) => sum + (Number(item.quantity) || 0) * (Number(item.rate) || 0),
+    (sum, item) => sum + clampNum(Number(item.quantity), -1e9, 1e9) * clampNum(Number(item.rate), -1e9, 1e9),
     0
   );
-  const discountAmount = subtotal * ((Number(form.discountRate) || 0) / 100);
+  const discountAmount = subtotal * (clampNum(Number(form.discountRate), 0, 100) / 100);
   const taxableAmount = Math.max(subtotal - discountAmount, 0);
-  const taxAmount = taxableAmount * ((Number(form.taxRate) || 0) / 100);
+  const taxAmount = taxableAmount * (clampNum(Number(form.taxRate), 0, 100) / 100);
   const total = taxableAmount + taxAmount;
 
   return { subtotal, discountAmount, taxableAmount, taxAmount, total };

@@ -5,7 +5,13 @@ import { FileDigit, UploadCloud, AlertTriangle } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { inspectPdfBytes, type PdfInspection } from "@/lib/generators/pdf-metadata";
+import {
+  inspectPdfBytes,
+  arePagesReadable,
+  unreadableFileResult,
+  MAX_PDF_BYTES,
+  type PdfInspection,
+} from "@/lib/generators/pdf-metadata";
 import { cn } from "@/lib/utils";
 
 function formatBytes(bytes: number): string {
@@ -22,11 +28,23 @@ export function PdfMetadataExtractorTool() {
 
   function loadFile(file: File) {
     setFileName(file.name);
+    if (file.size > MAX_PDF_BYTES) {
+      setResult(
+        unreadableFileResult(
+          file.size,
+          `This file is ${formatBytes(file.size)}. Files larger than ${formatBytes(MAX_PDF_BYTES)} are not scanned, because reading them in the browser could freeze the page.`
+        )
+      );
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (reader.result instanceof ArrayBuffer) {
         setResult(inspectPdfBytes(new Uint8Array(reader.result)));
       }
+    };
+    reader.onerror = () => {
+      setResult(unreadableFileResult(file.size, "The browser could not read this file. Try again, or try a different copy of the file."));
     };
     reader.readAsArrayBuffer(file);
   }
@@ -98,7 +116,9 @@ export function PdfMetadataExtractorTool() {
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg border border-border bg-secondary/30 p-3 text-center">
-                  <p className="text-xl font-semibold text-foreground">{result.pageCount}</p>
+                  <p className="text-xl font-semibold text-foreground">
+                    {arePagesReadable(result) ? result.pageCount : "Not readable"}
+                  </p>
                   <p className="text-[11px] text-muted-foreground">Pages</p>
                 </div>
                 <div className="rounded-lg border border-border bg-secondary/30 p-3 text-center">
@@ -111,8 +131,9 @@ export function PdfMetadataExtractorTool() {
                 <div className="flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
                   <p className="text-xs leading-relaxed text-spark">
-                    This PDF uses compressed object streams, so some page details may not be visible to this
-                    in-browser scan — the numbers above may be incomplete for this specific file.
+                    {arePagesReadable(result)
+                      ? "This PDF uses compressed object streams, so some page details may not be visible to this in-browser scan — the numbers above may be incomplete for this specific file."
+                      : "This PDF keeps its page information in compressed object streams, which this in-browser scan can't read, so the page count and page sizes can't be shown. The file size is correct."}
                   </p>
                 </div>
               )}

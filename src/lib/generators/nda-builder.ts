@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export type NdaType = "mutual" | "unilateral";
 
 export interface NdaInput {
@@ -32,6 +34,8 @@ function formatDisplayDate(value: string): string {
 }
 
 export function buildNdaText(input: NdaInput): string {
+  // Whole years from 1 to 99, so the text never says "0 years", "-1 years" or "NaN years".
+  const termYears = Math.round(clampNum(input.termYears, 1, 99));
   const partyA = input.partyAName.trim() || "[Party A]";
   const partyB = input.partyBName.trim() || "[Party B]";
   const jurisdiction = input.jurisdiction.trim() || "[State/Country]";
@@ -70,7 +74,7 @@ export function buildNdaText(input: NdaInput): string {
   sections.push("");
   sections.push("4. TERM");
   sections.push(
-    `This Agreement remains in effect for ${input.termYears} year${input.termYears === 1 ? "" : "s"} from the Effective Date. The confidentiality obligations survive termination of this Agreement with respect to Confidential Information disclosed during its term.`
+    `This Agreement remains in effect for ${termYears} year${termYears === 1 ? "" : "s"} from the Effective Date. The confidentiality obligations survive termination of this Agreement with respect to Confidential Information disclosed during its term.`
   );
 
   sections.push("");

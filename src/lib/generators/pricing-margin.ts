@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface PricingInput {
   cogs: number;
   targetMarginPercent: number;
@@ -29,7 +31,14 @@ export interface PricingResult {
  *
  * price = (cogs + adCpaTarget + fixedFee) / (1 - targetMargin% - paymentFee%)
  */
-export function calculateRequiredPrice(input: PricingInput): PricingResult {
+export function calculateRequiredPrice(rawInput: PricingInput): PricingResult {
+  const input: PricingInput = {
+    cogs: clampNum(rawInput.cogs, 0, 1e9),
+    targetMarginPercent: clampNum(rawInput.targetMarginPercent, 0, 100),
+    adCpaTarget: clampNum(rawInput.adCpaTarget, 0, 1e9),
+    paymentFeePercent: clampNum(rawInput.paymentFeePercent, 0, 100),
+    paymentFeeFixed: clampNum(rawInput.paymentFeeFixed, 0, 1e6),
+  };
   const marginFraction = input.targetMarginPercent / 100;
   const feeFraction = input.paymentFeePercent / 100;
   const denominator = 1 - marginFraction - feeFraction;

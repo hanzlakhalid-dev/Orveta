@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface RateFormState {
   currency: string;
   desiredAnnualIncome: number;
@@ -37,16 +39,19 @@ export interface RateResults {
 }
 
 export function calculateRate(form: RateFormState): RateResults {
-  const totalWorkingHours = Math.max(form.workWeeksPerYear, 0) * Math.max(form.hoursPerWeek, 0);
-  const billableHours = totalWorkingHours * (Math.min(Math.max(form.billablePercentage, 0), 100) / 100);
-  const baseIncomeNeeded = Math.max(form.desiredAnnualIncome, 0) + Math.max(form.annualExpenses, 0);
-  const incomeWithMargin = baseIncomeNeeded * (1 + Math.max(form.profitMargin, 0) / 100);
+  // A year has 52 weeks and a week has 168 hours; larger typed values are limited to those.
+  const workWeeks = clampNum(form.workWeeksPerYear, 0, 52);
+  const hoursPerWeek = clampNum(form.hoursPerWeek, 0, 168);
+  const totalWorkingHours = workWeeks * hoursPerWeek;
+  const billableHours = totalWorkingHours * (clampNum(form.billablePercentage, 0, 100) / 100);
+  const baseIncomeNeeded = clampNum(form.desiredAnnualIncome, 0, 1e12) + clampNum(form.annualExpenses, 0, 1e12);
+  const incomeWithMargin = baseIncomeNeeded * (1 + clampNum(form.profitMargin, 0, 1000) / 100);
 
   const hourlyRate = billableHours > 0 ? incomeWithMargin / billableHours : 0;
-  const hoursPerDay = form.hoursPerWeek > 0 ? form.hoursPerWeek / 5 : 8;
+  const hoursPerDay = hoursPerWeek > 0 ? hoursPerWeek / 5 : 8;
   const dayRate = hourlyRate * hoursPerDay;
-  const weeklyRate = hourlyRate * form.hoursPerWeek;
-  const projectQuote = hourlyRate * Math.max(form.projectHours, 0);
+  const weeklyRate = hourlyRate * hoursPerWeek;
+  const projectQuote = hourlyRate * clampNum(form.projectHours, 0, 1e6);
 
   return {
     totalWorkingHours,

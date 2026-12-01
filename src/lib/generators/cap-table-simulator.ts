@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export type RoundType = "safe" | "priced";
 
 export interface SafeRoundInput {
@@ -92,7 +94,22 @@ export function simulateCapTable(rounds: RoundInput[]): RoundSnapshot[] {
   let table: Stakeholder[] = [{ name: FOUNDERS_LABEL, percent: 100 }];
   const snapshots: RoundSnapshot[] = [];
 
-  for (const round of rounds) {
+  for (const typedRound of rounds) {
+    // Typed values are kept in range so the table always adds up to 100% and no holder goes negative.
+    const round: RoundInput =
+      typedRound.type === "safe"
+        ? {
+            ...typedRound,
+            amount: clampNum(typedRound.amount, 0, 1e13),
+            cap: clampNum(typedRound.cap, 0, 1e13),
+            discount: clampNum(typedRound.discount, 0, 99),
+          }
+        : {
+            ...typedRound,
+            amount: clampNum(typedRound.amount, 0, 1e13),
+            preMoney: clampNum(typedRound.preMoney, 0, 1e13),
+            poolTopUpPercent: clampNum(typedRound.poolTopUpPercent, 0, 95),
+          };
     let poolAddedThisRound = 0;
     let investorPercentThisRound = 0;
     const label = round.label.trim() || (round.type === "safe" ? "SAFE" : "Priced Round");

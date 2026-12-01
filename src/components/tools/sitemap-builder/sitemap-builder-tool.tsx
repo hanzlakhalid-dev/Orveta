@@ -21,6 +21,8 @@ import {
   parseUrlList,
   buildSitemapXml,
   isValidUrl,
+  summarizeSitemap,
+  SITEMAP_URL_LIMIT,
   autoAssign,
   changeFreqOptions,
   sampleUrls,
@@ -53,7 +55,8 @@ export function SitemapBuilderTool() {
     toast.success("Priority and changefreq re-assigned by URL depth");
   }
 
-  const invalidCount = entries.filter((e) => !isValidUrl(e.url)).length;
+  const summary = summarizeSitemap(entries);
+  const invalidCount = summary.invalid;
   const xml = buildSitemapXml(entries);
 
   function handleDownload() {
@@ -94,7 +97,34 @@ export function SitemapBuilderTool() {
               {invalidCount > 0 && (
                 <CardDescription className="flex items-center gap-1.5 text-destructive">
                   <AlertTriangle className="h-3.5 w-3.5" />
-                  {invalidCount} invalid URL{invalidCount === 1 ? "" : "s"} excluded from output
+                  {invalidCount} invalid URL{invalidCount === 1 ? "" : "s"} excluded from output (only full http://
+                  or https:// web addresses are listed)
+                </CardDescription>
+              )}
+              {summary.duplicates > 0 && (
+                <CardDescription className="flex items-center gap-1.5">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  {summary.duplicates} repeated address{summary.duplicates === 1 ? "" : "es"} listed only once
+                </CardDescription>
+              )}
+              {summary.badLastmod > 0 && (
+                <CardDescription className="flex items-center gap-1.5">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  {summary.badLastmod} date{summary.badLastmod === 1 ? " isn't" : "s aren't"} in a valid format, so the
+                  lastmod tag is left out
+                </CardDescription>
+              )}
+              {summary.hosts.length > 1 && (
+                <CardDescription className="flex items-center gap-1.5">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  These addresses are on {summary.hosts.length} different sites. A sitemap should list one site only.
+                </CardDescription>
+              )}
+              {summary.overLimit && (
+                <CardDescription className="flex items-center gap-1.5 text-destructive">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  A sitemap file may hold at most {SITEMAP_URL_LIMIT.toLocaleString("en-US")} addresses. Split this
+                  list into several files.
                 </CardDescription>
               )}
             </CardHeader>
@@ -155,16 +185,24 @@ export function SitemapBuilderTool() {
           <CardTitle>sitemap.xml</CardTitle>
         </CardHeader>
         <CardContent>
-          <pre className="max-h-[480px] overflow-auto rounded-lg border border-border bg-secondary/40 p-4 font-mono text-xs leading-relaxed text-foreground">
-            {xml}
-          </pre>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <CopyButton getText={() => xml} successMessage="sitemap.xml copied" />
-            <Button variant="outline" onClick={handleDownload}>
-              <Download className="h-4 w-4" />
-              Download sitemap.xml
-            </Button>
-          </div>
+          {xml ? (
+            <>
+              <pre className="max-h-[480px] overflow-auto rounded-lg border border-border bg-secondary/40 p-4 font-mono text-xs leading-relaxed text-foreground">
+                {xml}
+              </pre>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <CopyButton getText={() => xml} successMessage="sitemap.xml copied" />
+                <Button variant="outline" onClick={handleDownload}>
+                  <Download className="h-4 w-4" />
+                  Download sitemap.xml
+                </Button>
+              </div>
+            </>
+          ) : (
+            <p className="rounded-lg border border-dashed border-border bg-secondary/30 px-4 py-10 text-center text-sm text-muted-foreground">
+              Add at least one full web address (starting with http:// or https://) to build the sitemap.
+            </p>
+          )}
           <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-border bg-secondary/40 p-3.5">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
             <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">

@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export type Niche = "finance_tech" | "beauty_fashion" | "fitness_health" | "gaming" | "food" | "lifestyle_general";
 export type DeliverableFormat =
   | "ig_feed_post"
@@ -65,7 +67,13 @@ export interface RateResult {
   isGiftedRange: boolean;
 }
 
-export function calculateInfluencerRate(input: RateInput): RateResult {
+export function calculateInfluencerRate(rawInput: RateInput): RateResult {
+  const input: RateInput = {
+    ...rawInput,
+    followers: clampNum(rawInput.followers, 0, 1e10),
+    engagementRate: clampNum(rawInput.engagementRate, 0, 100),
+    numberOfDeliverables: Math.round(clampNum(rawInput.numberOfDeliverables, 1, 1000)),
+  };
   const format = deliverableBaseRates[input.format];
   const niche = nicheMultipliers[input.niche];
   const tier = getFollowerTier(input.followers);

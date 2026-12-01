@@ -10,7 +10,64 @@ export interface ParsedCurl {
 
 export type ConvertTarget = "fetch" | "axios" | "python";
 
-/** Tokenizes a shell-style command line, respecting single/double quotes and backslash escapes. */
+/**
+ * Reads a bash ANSI-C string such as $'{"a":"it\'s","b":"line1\nline2"}' starting at the opening
+ * quote (index of the ' after the $). Chrome's "Copy as cURL (bash)" uses this form whenever a value
+ * contains a quote, a line break or a non-ASCII character. Returns the decoded text and the index
+ * just after the closing quote.
+ */
+function readAnsiCString(input: string, start: number): { text: string; next: number } {
+  let i = start + 1;
+  let text = "";
+  const n = input.length;
+  const simple: Record<string, string> = {
+    n: "\n", t: "\t", r: "\r", a: "\x07", b: "\b", e: "\x1b", E: "\x1b", f: "\f", v: "\v",
+    "\\": "\\", "'": "'", '"': '"', "?": "?",
+  };
+  while (i < n && input[i] !== "'") {
+    const ch = input[i];
+    if (ch !== "\\" || i + 1 >= n) {
+      text += ch;
+      i++;
+      continue;
+    }
+    const esc = input[i + 1];
+    if (esc in simple) {
+      text += simple[esc];
+      i += 2;
+    } else if (esc === "x") {
+      const hex = /^[0-9a-fA-F]{1,2}/.exec(input.slice(i + 2, i + 4));
+      if (hex) {
+        text += String.fromCharCode(parseInt(hex[0], 16));
+        i += 2 + hex[0].length;
+      } else {
+        text += "\\x";
+        i += 2;
+      }
+    } else if (esc === "u" || esc === "U") {
+      const maxLen = esc === "u" ? 4 : 8;
+      const hex = new RegExp("^[0-9a-fA-F]{1," + maxLen + "}").exec(input.slice(i + 2, i + 2 + maxLen));
+      const code = hex ? parseInt(hex[0], 16) : NaN;
+      if (hex && code <= 0x10ffff) {
+        text += String.fromCodePoint(code);
+        i += 2 + hex[0].length;
+      } else {
+        text += "\\" + esc;
+        i += 2;
+      }
+    } else if (/[0-7]/.test(esc)) {
+      const oct = /^[0-7]{1,3}/.exec(input.slice(i + 1, i + 4))![0];
+      text += String.fromCharCode(parseInt(oct, 8) & 0xff);
+      i += 1 + oct.length;
+    } else {
+      text += "\\" + esc;
+      i += 2;
+    }
+  }
+  return { text, next: i + 1 };
+}
+
+/** Tokenizes a shell-style command line, respecting single/double quotes, $'...' strings and backslash escapes. */
 function tokenizeShellLike(input: string): string[] {
   const tokens: string[] = [];
   let i = 0;
@@ -25,7 +82,11 @@ function tokenizeShellLike(input: string): string[] {
     while (i < n && !/\s/.test(input[i])) {
       sawAnyChar = true;
       const ch = input[i];
-      if (ch === "'") {
+      if (ch === "$" && input[i + 1] === "'") {
+        const ansi = readAnsiCString(input, i + 1);
+        token += ansi.text;
+        i = ansi.next;
+      } else if (ch === "'") {
         i++;
         while (i < n && input[i] !== "'") {
           token += input[i];
@@ -69,6 +130,10 @@ const NO_VALUE_FLAGS = new Set([
   "-#", "--progress-bar",
   "-f", "--fail",
   "-N", "--no-buffer",
+  "-S", "--show-error",
+  "-g", "--globoff",
+  "--http1.1", "--http2",
+  "-4", "-6",
 ]);
 
 /** Options that take a value but have no equivalent in the generated code. Their value must not be mistaken for the URL. */
@@ -84,7 +149,39 @@ const VALUE_FLAGS = new Set([
 const COSMETIC_FLAGS = new Set([
   "-s", "--silent", "-v", "--verbose", "-#", "--progress-bar", "-N", "--no-buffer",
   "--compressed", "-i", "--include", "-f", "--fail",
+  "-S", "--show-error", "-g", "--globoff", "--http1.1", "--http2", "-4", "-6",
 ]);
+
+/** Single-letter options that take no value / take a value, used to split forms such as -sSL or -XPOST. */
+const SHORT_NO_VALUE = new Set(["G", "k", "s", "S", "L", "v", "i", "f", "N", "I", "g", "#"]);
+const SHORT_WITH_VALUE = new Set([
+  "X", "H", "d", "u", "b", "A", "e", "o", "T", "m", "F", "c", "D", "w", "x", "E", "K", "U", "C", "r", "Y", "y",
+]);
+
+/**
+ * Splits combined short options into separate tokens: "-sSL" becomes -s -S -L, and "-XPOST" or
+ * "-H'Accept: x'" become the option followed by its value. Returns null when the token isn't made of
+ * options this tool knows, so it is reported as unrecognised instead.
+ */
+function expandShortOptions(token: string): string[] | null {
+  if (token.length < 3 || token[0] !== "-" || token[1] === "-") return null;
+  const letters = Array.from(token.slice(1));
+  const out: string[] = [];
+  for (let idx = 0; idx < letters.length; idx++) {
+    const letter = letters[idx];
+    if (SHORT_NO_VALUE.has(letter)) {
+      out.push("-" + letter);
+    } else if (SHORT_WITH_VALUE.has(letter)) {
+      out.push("-" + letter);
+      const rest = letters.slice(idx + 1).join("");
+      if (rest) out.push(rest);
+      return out;
+    } else {
+      return null;
+    }
+  }
+  return out;
+}
 
 function urlEncodeLikeCurl(value: string): string {
   return encodeURIComponent(value).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
@@ -125,9 +222,17 @@ export function parseCurl(raw: string): ParsedCurl | null {
   let auth: { user: string; pass: string } | null = null;
   let useGet = false;
   let jsonFlag = false;
+  let sawForm = false;
+  let sawUpload = false;
 
   while (i < tokens.length) {
     const t = tokens[i];
+
+    const expanded = expandShortOptions(t);
+    if (expanded) {
+      tokens.splice(i, 1, ...expanded);
+      continue;
+    }
 
     if (t === "-X" || t === "--request") {
       method = tokens[i + 1] ?? method;
@@ -142,12 +247,17 @@ export function parseCurl(raw: string): ParsedCurl | null {
       continue;
     }
     if (t === "-d" || t === "--data" || t === "--data-raw" || t === "--data-binary" || t === "--data-ascii") {
-      dataParts.push(tokens[i + 1] ?? "");
+      const value = tokens[i + 1] ?? "";
+      // Only --data-raw sends an "@" literally; the others read a file (or stdin), which can't be done here.
+      if (t !== "--data-raw" && value.startsWith("@")) note(`${t} ${value}`);
+      dataParts.push(value);
       i += 2;
       continue;
     }
     if (t === "--data-urlencode") {
-      dataParts.push(dataUrlencode(tokens[i + 1] ?? ""));
+      const value = tokens[i + 1] ?? "";
+      if (/^[^=]*@/.test(value)) note(`${t} ${value}`);
+      dataParts.push(dataUrlencode(value));
       i += 2;
       continue;
     }
@@ -170,7 +280,10 @@ export function parseCurl(raw: string): ParsedCurl | null {
       continue;
     }
     if (t === "-b" || t === "--cookie") {
-      headers.push(["Cookie", tokens[i + 1] ?? ""]);
+      const value = tokens[i + 1] ?? "";
+      // Without an "=", curl treats the value as the name of a cookie file to read.
+      if (value.includes("=")) headers.push(["Cookie", value]);
+      else note(`${t} ${value}`);
       i += 2;
       continue;
     }
@@ -201,6 +314,8 @@ export function parseCurl(raw: string): ParsedCurl | null {
     }
     if (VALUE_FLAGS.has(t)) {
       note(t);
+      if (t === "-F" || t === "--form" || t === "--form-string") sawForm = true;
+      if (t === "-T" || t === "--upload-file") sawUpload = true;
       i += 2;
       continue;
     }
@@ -225,6 +340,9 @@ export function parseCurl(raw: string): ParsedCurl | null {
 
   if (!url) return null;
 
+  // curl assumes http:// when the address has no scheme; generated code needs the full address.
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(url)) url = "http://" + url;
+
   if (jsonFlag) {
     if (!hasHeader(headers, "content-type")) headers.push(["Content-Type", "application/json"]);
     if (!hasHeader(headers, "accept")) headers.push(["Accept", "application/json"]);
@@ -238,7 +356,9 @@ export function parseCurl(raw: string): ParsedCurl | null {
     body = null;
   }
 
-  const finalMethod = (method ?? (isHead ? "HEAD" : body ? "POST" : "GET")).toUpperCase();
+  // Any -d (even an empty one) or -F makes curl send a POST; -T makes it a PUT.
+  const defaultMethod = isHead ? "HEAD" : body !== null || sawForm ? "POST" : sawUpload ? "PUT" : "GET";
+  const finalMethod = (method ?? defaultMethod).toUpperCase();
 
   return { method: finalMethod, url, headers, body, auth, ignored };
 }
@@ -248,15 +368,19 @@ function hasHeader(headers: [string, string][], name: string): boolean {
   return headers.some(([key]) => key.toLowerCase() === lower);
 }
 
+/** Base64 of the UTF-8 bytes of the text (what curl sends), safe for any character, not only Latin-1. */
 function base64Encode(str: string): string {
-  if (typeof btoa === "function") return btoa(str);
-  if (typeof Buffer !== "undefined") return Buffer.from(str, "utf-8").toString("base64");
-  return str;
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  bytes.forEach((b) => {
+    binary += String.fromCharCode(b);
+  });
+  return btoa(binary);
 }
 
 export function toFetch(parsed: ParsedCurl): string {
   const headerEntries: [string, string][] = [...parsed.headers];
-  if (parsed.body && !hasHeader(headerEntries, "content-type")) {
+  if (parsed.body !== null && !hasHeader(headerEntries, "content-type")) {
     headerEntries.push(["Content-Type", "application/x-www-form-urlencoded"]);
   }
   if (parsed.auth) {
@@ -283,7 +407,7 @@ export function toFetch(parsed: ParsedCurl): string {
 
 export function toAxios(parsed: ParsedCurl): string {
   const headerEntries: [string, string][] = [...parsed.headers];
-  if (parsed.body && !hasHeader(headerEntries, "content-type")) {
+  if (parsed.body !== null && !hasHeader(headerEntries, "content-type")) {
     headerEntries.push(["Content-Type", "application/x-www-form-urlencoded"]);
   }
 
@@ -312,30 +436,48 @@ export function toAxios(parsed: ParsedCurl): string {
   return lines.join("\n");
 }
 
+/** A Python string literal. Line breaks, tabs and other control characters are escaped so the literal stays on one line. */
 function pyStr(value: string): string {
-  return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+  const escaped = value
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n")
+    .replace(/\r/g, "\\r")
+    .replace(/\t/g, "\\t")
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f\u007f]/g, (c) => "\\x" + c.charCodeAt(0).toString(16).padStart(2, "0"));
+  return `"${escaped}"`;
 }
 
 export function toPython(parsed: ParsedCurl): string {
   const headerEntries: [string, string][] = [...parsed.headers];
-  if (parsed.body && !hasHeader(headerEntries, "content-type")) {
+  if (parsed.body !== null && !hasHeader(headerEntries, "content-type")) {
     headerEntries.push(["Content-Type", "application/x-www-form-urlencoded"]);
   }
 
+  // The requests library can only send Latin-1 characters in basic auth; anything else needs a manual header.
+  const authNeedsUtf8 = parsed.auth !== null && /[^\u0000-\u00ff]/.test(`${parsed.auth.user}:${parsed.auth.pass}`);
+
   const args: string[] = [pyStr(parsed.url)];
-  if (headerEntries.length > 0) {
-    const headerLines = headerEntries.map(([key, value]) => `        ${pyStr(key)}: ${pyStr(value)},`).join("\n");
-    args.push(`    headers={\n${headerLines}\n    }`);
+  if (headerEntries.length > 0 || authNeedsUtf8) {
+    const headerLines = headerEntries.map(([key, value]) => `        ${pyStr(key)}: ${pyStr(value)},`);
+    if (parsed.auth && authNeedsUtf8) {
+      const credentials = pyStr(`${parsed.auth.user}:${parsed.auth.pass}`);
+      headerLines.push(
+        `        "Authorization": "Basic " + base64.b64encode(${credentials}.encode("utf-8")).decode("ascii"),`
+      );
+    }
+    args.push(`    headers={\n${headerLines.join("\n")}\n    }`);
   }
   if (parsed.body) {
     args.push(`    data=${pyStr(parsed.body)}`);
   }
-  if (parsed.auth) {
+  if (parsed.auth && !authNeedsUtf8) {
     args.push(`    auth=(${pyStr(parsed.auth.user)}, ${pyStr(parsed.auth.pass)})`);
   }
 
   const methodFn = parsed.method.toLowerCase();
-  const lines = ["import requests", "", `response = requests.${methodFn}(`];
+  const lines = ["import requests", ...(authNeedsUtf8 ? ["import base64"] : []), "", `response = requests.${methodFn}(`];
   args.forEach((arg, idx) => {
     lines.push(idx === 0 ? `    ${arg},` : `${arg},`);
   });

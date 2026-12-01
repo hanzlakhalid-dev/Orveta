@@ -1,3 +1,5 @@
+import { clampNum } from "./safe-number";
+
 export interface LeaseInput {
   squareFootage: number;
   baseRentPerSqft: number;
@@ -27,17 +29,23 @@ export interface LeaseYearRow {
 
 /** Builds a year-by-year rent roll, applying compounding annual escalation to base rent and NNN separately. */
 export function buildRentRoll(input: LeaseInput): LeaseYearRow[] {
-  const years = Math.max(Math.round(input.leaseTermYears), 1);
+  // Limited to 50 years: a typed value such as 2,000,000 would otherwise build millions of rows.
+  const years = Math.round(clampNum(input.leaseTermYears, 1, 50));
+  const baseEscalation = clampNum(input.baseEscalationPercent, -20, 100);
+  const nnnEscalation = clampNum(input.nnnEscalationPercent, -20, 100);
+  const baseRent = clampNum(input.baseRentPerSqft, 0, 1e6);
+  const nnnRent = clampNum(input.nnnPerSqft, 0, 1e6);
+  const squareFootage = clampNum(input.squareFootage, 0, 1e9);
   const rows: LeaseYearRow[] = [];
 
   for (let year = 1; year <= years; year++) {
-    const baseFactor = Math.pow(1 + input.baseEscalationPercent / 100, year - 1);
-    const nnnFactor = Math.pow(1 + input.nnnEscalationPercent / 100, year - 1);
+    const baseFactor = Math.pow(1 + baseEscalation / 100, year - 1);
+    const nnnFactor = Math.pow(1 + nnnEscalation / 100, year - 1);
 
-    const baseRentPerSqft = input.baseRentPerSqft * baseFactor;
-    const nnnPerSqft = input.nnnPerSqft * nnnFactor;
+    const baseRentPerSqft = baseRent * baseFactor;
+    const nnnPerSqft = nnnRent * nnnFactor;
     const totalPerSqft = baseRentPerSqft + nnnPerSqft;
-    const annualTotal = totalPerSqft * input.squareFootage;
+    const annualTotal = totalPerSqft * squareFootage;
     const monthlyTotal = annualTotal / 12;
 
     rows.push({ year, baseRentPerSqft, nnnPerSqft, totalPerSqft, annualTotal, monthlyTotal });

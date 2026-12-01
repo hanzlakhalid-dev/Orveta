@@ -30,14 +30,26 @@ export interface SpfAnalysis {
 }
 
 /** Validates against RFC 7208 — notably the hard 10-DNS-lookup limit in section 4.6.4. */
+/**
+ * DNS tools (dig, nslookup, many control panels) show a TXT record inside quote marks, and split a long
+ * record into several quoted pieces: "v=DKIM1; k=rsa; " "p=MIIB...". The quote marks are not part of the
+ * record. When the text contains quoted pieces, only their contents are joined and read.
+ */
+export function normalizeTxtRecord(input: string): string {
+  const text = input.trim();
+  if (!text.includes('"')) return text;
+  const pieces = [...text.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\(["\\])/g, "$1"));
+  return pieces.length > 0 ? pieces.join("").trim() : text;
+}
+
 export function analyzeSpf(record: string): SpfAnalysis {
-  const trimmed = record.trim();
+  const trimmed = normalizeTxtRecord(record);
   if (!trimmed) {
     return { isValid: false, issues: [{ severity: "error", message: "Record is empty." }], lookupCount: 0, mechanisms: [] };
   }
 
   const issues: RecordIssue[] = [];
-  if (!trimmed.toLowerCase().startsWith("v=spf1")) {
+  if (!/^v=spf1(\s|$)/i.test(trimmed)) {
     issues.push({ severity: "error", message: 'Record must start with "v=spf1".' });
   }
 
@@ -99,6 +111,9 @@ export function analyzeSpf(record: string): SpfAnalysis {
     if ((mechName === "include" || mechName === "exists") && !value) {
       issues.push({ severity: "error", message: `"${mechName}" mechanism is missing a domain.` });
     }
+    if ((mechName === "a" || mechName === "mx") && clean.includes(":") && !value.split("/")[0]) {
+      issues.push({ severity: "error", message: `"${mechName}:" has a colon but no domain after it.` });
+    }
   });
 
   if (allCount === 0) {
@@ -145,7 +160,7 @@ export interface DkimAnalysis {
 
 /** Validates against RFC 6376 tag=value; syntax. */
 export function analyzeDkim(record: string): DkimAnalysis {
-  const trimmed = record.trim();
+  const trimmed = normalizeTxtRecord(record);
   if (!trimmed) {
     return { isValid: false, issues: [{ severity: "error", message: "Record is empty." }], tags: {} };
   }

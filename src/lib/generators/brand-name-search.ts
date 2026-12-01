@@ -69,7 +69,15 @@ export function generateLookalikeVariants(name: string): PhoneticVariant[] {
     if (dropped) variants.push({ label: `Missing letter ${i + 1}`, value: dropped });
   }
 
-  return variants;
+  // Swapping or dropping one of two equal letters (Coffee) gives the name itself or a repeat of an earlier
+  // variant. Those are left out so every suggestion is a different spelling.
+  const seen = new Set<string>([trimmed.toLowerCase()]);
+  return variants.filter((v) => {
+    const key = v.value.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export interface WildcardTerm {
