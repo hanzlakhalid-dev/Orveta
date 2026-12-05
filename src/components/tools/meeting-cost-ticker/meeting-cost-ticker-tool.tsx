@@ -90,7 +90,7 @@ export function MeetingCostTickerTool() {
               {isRunning ? "Meeting in progress" : baseElapsedMs > 0 ? "Paused" : "Ready to start"}
             </span>
 
-            <p className="mt-6 whitespace-nowrap font-mono text-5xl font-bold tracking-tight text-background sm:text-6xl md:text-7xl">
+            <p className="mt-6 whitespace-nowrap font-mono text-4xl font-bold tracking-tight text-background sm:text-6xl md:text-7xl">
               {wholePart}
               {centsPart && (
                 <span className="text-background/50 text-3xl sm:text-4xl md:text-5xl">.{centsPart}</span>

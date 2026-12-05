@@ -111,11 +111,11 @@ export function TaxDeductionEstimatorTool() {
                 />
                 <Input
                   placeholder="Client meeting"
-                  className="col-span-8 sm:col-span-4"
+                  className="col-span-12 sm:col-span-4"
                   value={entry.purpose}
                   onChange={(e) => updateMileage(entry.id, { purpose: e.target.value })}
                 />
-                <div className="col-span-4 flex items-center justify-between gap-2 sm:col-span-3">
+                <div className="col-span-12 flex items-center justify-between gap-2 sm:col-span-3">
                   <span className="mono-nums text-sm text-foreground">{formatCurrency(entryDeduction, "USD")}</span>
                   <Button
                     variant="ghost"

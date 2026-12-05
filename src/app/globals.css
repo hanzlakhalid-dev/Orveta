@@ -123,3 +123,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* iPhones zoom the page in when a text box with text smaller than 16px is tapped, and it stays zoomed.
+   On phones every text field therefore uses 16px. The :not() parts only raise the rule's priority above
+   Tailwind's text-sm / text-xs classes. */
+@media (max-width: 639px) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+  textarea:not([hidden]),
+  select:not([hidden]) {
+    font-size: 16px;
+  }
+}

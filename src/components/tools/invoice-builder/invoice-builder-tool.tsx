@@ -269,7 +269,7 @@ export function InvoiceBuilderTool() {
                   onChange={(e) => updateItem(item.id, { description: e.target.value })}
                 />
                 <Input
-                  className="col-span-4 sm:col-span-2"
+                  className="col-span-6 sm:col-span-2"
                   type="number"
                   min={0}
                   step="1"
@@ -277,14 +277,14 @@ export function InvoiceBuilderTool() {
                   onChange={(e) => updateItem(item.id, { quantity: Number(e.target.value) })}
                 />
                 <Input
-                  className="col-span-4 sm:col-span-2"
+                  className="col-span-6 sm:col-span-2"
                   type="number"
                   min={0}
                   step="0.01"
                   value={item.rate}
                   onChange={(e) => updateItem(item.id, { rate: Number(e.target.value) })}
                 />
-                <div className="col-span-3 flex items-center justify-between gap-2 sm:col-span-2">
+                <div className="col-span-12 flex items-center justify-between gap-2 sm:col-span-2">
                   <span className="mono-nums text-sm text-foreground">
                     {symbol}
                     {((Number(item.quantity) || 0) * (Number(item.rate) || 0)).toFixed(2)}
