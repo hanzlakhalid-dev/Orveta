@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 
@@ -12,14 +13,21 @@ import { categoryDot, categoryLabels, type ToolCategory } from "@/types/tool";
 
 const categories = activeCategories;
 
+function categoryFromUrl(value: string | null): ToolCategory | "all" {
+  return value !== null && (categories as string[]).includes(value) ? (value as ToolCategory) : "all";
+}
+
+function categoryHref(category: ToolCategory | "all"): string {
+  return category === "all" ? "/tools" : `/tools?category=${category}`;
+}
+
 export function ToolsListing() {
   const searchParams = useSearchParams();
-  const initialCategory = (searchParams.get("category") as ToolCategory | null) ?? "all";
+  // The category comes from the address, so a menu or footer link such as /tools?category=finance
+  // changes the list even when the Tools page is already open, and the Back button and shared links work.
+  const category = categoryFromUrl(searchParams.get("category"));
 
   const [query, setQuery] = React.useState("");
-  const [category, setCategory] = React.useState<ToolCategory | "all">(
-    categories.includes(initialCategory as ToolCategory) ? initialCategory : "all"
-  );
 
   const results = React.useMemo(() => {
     const base = searchTools(query);
@@ -41,8 +49,11 @@ export function ToolsListing() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          onClick={() => setCategory("all")}
+        <Link
+          href={categoryHref("all")}
+          replace
+          scroll={false}
+          aria-current={category === "all" ? "true" : undefined}
           className={cn(
             "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
             category === "all"
@@ -51,13 +62,16 @@ export function ToolsListing() {
           )}
         >
           All ({searchTools(query).length})
-        </button>
+        </Link>
         {categories.map((c) => {
           const count = searchTools(query).filter((t) => t.category === c).length;
           return (
-            <button
+            <Link
               key={c}
-              onClick={() => setCategory(c)}
+              href={categoryHref(c)}
+              replace
+              scroll={false}
+              aria-current={category === c ? "true" : undefined}
               className={cn(
                 "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                 category === c
@@ -72,7 +86,7 @@ export function ToolsListing() {
                 )}
               />
               {categoryLabels[c]} ({count})
-            </button>
+            </Link>
           );
         })}
       </div>

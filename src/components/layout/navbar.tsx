@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ArrowUpRight } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
@@ -24,9 +25,17 @@ const navLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/#categories", label: "Categories" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
+/** True for the page the visitor is on (and pages inside it, such as a tool under /tools). */
+function isCurrentPage(pathname: string, href: string): boolean {
+  if (href.includes("#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function Navbar() {
+  const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-4">
@@ -37,7 +46,10 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                aria-current={isCurrentPage(pathname, link.href) ? "page" : undefined}
+                className={`text-sm font-medium transition-colors hover:text-foreground ${
+                  isCurrentPage(pathname, link.href) ? "text-foreground" : "text-muted-foreground"
+                }`}
               >
                 {link.label}
               </Link>
@@ -70,7 +82,10 @@ export function Navbar() {
                   <SheetClose asChild key={link.href}>
                     <Link
                       href={link.href}
-                      className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                      aria-current={isCurrentPage(pathname, link.href) ? "page" : undefined}
+                      className={`rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-accent ${
+                        isCurrentPage(pathname, link.href) ? "bg-accent" : ""
+                      }`}
                     >
                       {link.label}
                     </Link>
@@ -96,7 +111,7 @@ export function Navbar() {
                   ))}
                 </div>
                 <p className="mt-4 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Popular tools
+                  Featured tools
                 </p>
                 <div className="mt-2 flex flex-col gap-1">
                   {tools.slice(0, 5).map((tool) => (
