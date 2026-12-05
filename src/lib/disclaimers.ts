@@ -49,6 +49,7 @@ export const toolDisclaimerKind: Record<string, DisclaimerKind> = {
   "downtime-cost-estimator": "financial",
   // Legal and compliance drafts
   "nda-builder": "legal",
+  "brand-name-search": "legal",
   "privacy-policy-generator": "legal",
   "retention-schedule-builder": "legal",
   "contractor-classifier": "legal",
@@ -58,8 +59,12 @@ export const toolDisclaimerKind: Record<string, DisclaimerKind> = {
   "csp-generator": "security",
   "spf-dkim-validator": "security",
   "wcag-checker": "security",
+  "saml-jwt-decoder": "security",
   // Marketing estimators
   "ad-campaign-engine": "estimate",
   "quality-score-estimator": "estimate",
   "influencer-rate-calculator": "estimate",
+  "meeting-cost-ticker": "estimate",
+  "podcast-file-size-estimator": "estimate",
+  "stream-bitrate-matrix": "estimate",
 };
