@@ -176,7 +176,7 @@ export function EcommerceMarginTool() {
           </CardHeader>
           <CardContent>
             {isUnderwater ? (
-              <div className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
+              <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
                 <p className="text-sm leading-relaxed text-foreground">
                   Your costs already exceed your sales price before spending a cent on ads. Raise

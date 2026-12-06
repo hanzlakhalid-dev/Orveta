@@ -80,7 +80,7 @@ export function AspectRatioCalculatorTool() {
           </div>
 
           {!result && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
               Enter a positive width and height to calculate a ratio.
             </p>
           )}

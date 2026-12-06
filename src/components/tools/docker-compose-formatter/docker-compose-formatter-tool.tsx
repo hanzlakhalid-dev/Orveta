@@ -38,7 +38,7 @@ export function DockerComposeFormatterTool() {
           <CardDescription>Paste your Compose file — checked as you type.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="docker-compose.yml contents"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={20}

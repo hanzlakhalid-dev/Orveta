@@ -183,7 +183,8 @@ function ColorField({
           className="h-10 w-10 shrink-0 cursor-pointer rounded-md border border-input bg-background p-1"
           aria-label={`${label} picker`}
         />
-        <Input value={value} onChange={(e) => onChange(e.target.value)} className="font-mono" />
+        <Input aria-label={`${label} hex value`}
+        aria-invalid={value.trim() !== "" && parseHexColor(value) === null} value={value} onChange={(e) => onChange(e.target.value)} className="font-mono" />
       </div>
     </div>
   );

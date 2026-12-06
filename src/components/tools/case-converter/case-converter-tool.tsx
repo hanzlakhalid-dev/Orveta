@@ -31,7 +31,7 @@ export function CaseConverterTool() {
           <CardDescription>A title, heading, or phrase — any format works as input.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="Text to convert"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={3}

@@ -48,7 +48,7 @@ export function UrlStripperTool() {
           <CardDescription>Any URL with query parameters — affiliate links, shared posts, ad URLs.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="Link to clean"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={4}
@@ -58,7 +58,7 @@ export function UrlStripperTool() {
           />
 
           {input.trim().length > 0 && !parsed.valid && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
               That doesn&apos;t look like a valid URL yet.
             </p>
           )}
@@ -99,7 +99,7 @@ export function UrlStripperTool() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         <span className="text-[11px] text-muted-foreground">{isRemoved ? "Remove" : "Keep"}</span>
-                        <Switch checked={!isRemoved} onCheckedChange={() => toggleParam(p.key, isRemoved)} />
+                        <Switch aria-label={`Remove ${p.key}`} checked={!isRemoved} onCheckedChange={() => toggleParam(p.key, isRemoved)} />
                       </div>
                     </div>
                   );

@@ -94,7 +94,7 @@ export function CsvDuplicateCleanerTool() {
             />
           </div>
 
-          <Textarea
+          <Textarea aria-label="CSV text"
             value={input}
             onChange={(e) => {
               setInput(e.target.value);

@@ -128,7 +128,7 @@ export function RegexLogExtractorTool() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="Log text"
             value={logText}
             onChange={(e) => setLogText(e.target.value)}
             rows={8}
@@ -162,7 +162,7 @@ export function RegexLogExtractorTool() {
           </div>
 
           {!result.success && (
-            <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
+            <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
               <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <p className="text-sm text-destructive">{result.error}</p>
             </div>

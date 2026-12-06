@@ -57,7 +57,7 @@ export function YamlJsonConverterTool() {
             <CardDescription>Paste or edit your {inputLabel} below.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Textarea
+            <Textarea aria-label={inputLabel}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               rows={16}
@@ -86,7 +86,7 @@ export function YamlJsonConverterTool() {
           </CardHeader>
           <CardContent>
             {!result.success ? (
-              <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
+              <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
                 <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                 <div>
                   <p className="text-sm font-medium text-destructive">Couldn&apos;t parse that {inputLabel}</p>

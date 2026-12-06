@@ -40,7 +40,7 @@ export function TokenDecoderTool() {
           {type !== "unknown" && <Badge>{type === "jwt" ? "JWT" : "SAML"}</Badge>}
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="JWT or SAML token"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={14}
@@ -74,7 +74,7 @@ export function TokenDecoderTool() {
           )}
 
           {type === "jwt" && !jwtResult && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-4 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-4 text-sm text-destructive">
               This looks like a JWT, but the header or payload isn't valid base64url-encoded JSON.
             </p>
           )}
@@ -120,7 +120,7 @@ export function TokenDecoderTool() {
           )}
 
           {type === "saml" && !samlResult && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-4 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-4 text-sm text-destructive">
               This decoded to something that isn't valid XML, or uses deflate compression this tool doesn't support.
             </p>
           )}

@@ -105,7 +105,7 @@ export function CapTableSimulatorTool() {
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
                   <Label>Label</Label>
-                  <Input
+                  <Input aria-label={`Round ${i + 1} name`}
                     value={round.label}
                     onChange={(e) => updateRound(round.id, { label: e.target.value })}
                   />
@@ -115,7 +115,7 @@ export function CapTableSimulatorTool() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="space-y-1.5">
                       <Label>Amount raised</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} amount raised`}
                         type="number"
                         min={0}
                         value={round.amount}
@@ -124,7 +124,7 @@ export function CapTableSimulatorTool() {
                     </div>
                     <div className="space-y-1.5">
                       <Label>Valuation cap</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} valuation cap`}
                         type="number"
                         min={0}
                         value={round.cap}
@@ -133,7 +133,7 @@ export function CapTableSimulatorTool() {
                     </div>
                     <div className="space-y-1.5">
                       <Label>Discount (%)</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} discount (%)`}
                         type="number"
                         min={0}
                         max={100}
@@ -146,7 +146,7 @@ export function CapTableSimulatorTool() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="space-y-1.5">
                       <Label>Amount raised</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} amount raised`}
                         type="number"
                         min={0}
                         value={round.amount}
@@ -155,7 +155,7 @@ export function CapTableSimulatorTool() {
                     </div>
                     <div className="space-y-1.5">
                       <Label>Pre-money valuation</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} pre-money valuation`}
                         type="number"
                         min={0}
                         value={round.preMoney}
@@ -164,7 +164,7 @@ export function CapTableSimulatorTool() {
                     </div>
                     <div className="space-y-1.5">
                       <Label>Option pool top-up (%)</Label>
-                      <Input
+                      <Input aria-label={`Round ${i + 1} option pool top-up (%)`}
                         type="number"
                         min={0}
                         max={100}

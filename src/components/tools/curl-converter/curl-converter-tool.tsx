@@ -32,7 +32,7 @@ export function CurlConverterTool() {
           <CardDescription>Straight from your terminal or a browser&apos;s &quot;Copy as cURL&quot;.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="cURL command"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={12}
@@ -42,7 +42,7 @@ export function CurlConverterTool() {
           />
 
           {input.trim().length > 0 && !parsed && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
               Couldn&apos;t find a URL in that command — check it's a valid cURL invocation.
             </p>
           )}

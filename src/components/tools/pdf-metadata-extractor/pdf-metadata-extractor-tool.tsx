@@ -108,7 +108,7 @@ export function PdfMetadataExtractorTool() {
               Drop a PDF on the left to inspect it.
             </p>
           ) : !result.valid ? (
-            <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
+            <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <p className="text-sm text-destructive">{result.error}</p>
             </div>

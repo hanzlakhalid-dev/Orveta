@@ -85,12 +85,12 @@ export function RetentionScheduleTool() {
                   </div>
                   {isOn && (
                     <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <Input
+                      <Input aria-label={`${cat.label} retention period`}
                         placeholder="Retention period"
                         value={row.retention}
                         onChange={(e) => updateRow(cat.key, { retention: e.target.value })}
                       />
-                      <Input
+                      <Input aria-label={`${cat.label} legal basis`}
                         placeholder="Legal basis"
                         value={row.legalBasis}
                         onChange={(e) => updateRow(cat.key, { legalBasis: e.target.value })}

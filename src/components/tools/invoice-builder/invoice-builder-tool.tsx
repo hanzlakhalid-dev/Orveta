@@ -260,15 +260,15 @@ export function InvoiceBuilderTool() {
               <span className="col-span-2">Rate</span>
               <span className="col-span-2">Amount</span>
             </div>
-            {form.items.map((item) => (
+            {form.items.map((item, i) => (
               <div key={item.id} className="grid grid-cols-12 items-center gap-3">
-                <Input
+                <Input aria-label={`Line item ${i + 1} description`}
                   className="col-span-12 sm:col-span-6"
                   placeholder="Website design"
                   value={item.description}
                   onChange={(e) => updateItem(item.id, { description: e.target.value })}
                 />
-                <Input
+                <Input aria-label={`Line item ${i + 1} quantity`}
                   className="col-span-6 sm:col-span-2"
                   type="number"
                   min={0}
@@ -276,7 +276,7 @@ export function InvoiceBuilderTool() {
                   value={item.quantity}
                   onChange={(e) => updateItem(item.id, { quantity: Number(e.target.value) })}
                 />
-                <Input
+                <Input aria-label={`Line item ${i + 1} rate`}
                   className="col-span-6 sm:col-span-2"
                   type="number"
                   min={0}

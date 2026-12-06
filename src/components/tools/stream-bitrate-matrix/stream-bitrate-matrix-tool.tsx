@@ -45,7 +45,7 @@ export function StreamBitrateMatrixTool() {
           <div className="space-y-1.5">
             <Label>Resolution</Label>
             <Select value={resolutionId} onValueChange={setResolutionId}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Resolution">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

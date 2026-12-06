@@ -159,7 +159,7 @@ function RatingField({
     <div className="space-y-1.5">
       <Label>{label}</Label>
       <Select value={value} onValueChange={(v) => onChange(v as ComponentRating)}>
-        <SelectTrigger>
+        <SelectTrigger aria-label={label}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

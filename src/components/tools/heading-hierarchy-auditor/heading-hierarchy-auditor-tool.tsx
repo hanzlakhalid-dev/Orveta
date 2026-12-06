@@ -36,7 +36,7 @@ export function HeadingHierarchyAuditorTool() {
           <CardDescription>Paste a page's HTML — view-source works, so does a component's markup.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="HTML source"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={16}

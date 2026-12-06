@@ -67,7 +67,7 @@ export function CspGeneratorTool() {
                   );
                 })}
               </div>
-              <Input
+              <Input aria-label={`Custom domains for ${key}`}
                 placeholder="Custom domains, space or comma separated (e.g. cdn.example.com)"
                 value={config[key].customDomains}
                 onChange={(e) => updateDomains(key, e.target.value)}

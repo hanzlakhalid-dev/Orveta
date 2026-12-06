@@ -73,7 +73,7 @@ export function SitemapBuilderTool() {
             <CardDescription>One per line — priority and changefreq are auto-assigned by URL depth.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Textarea
+            <Textarea aria-label="URLs, one per line"
               value={rawUrls}
               onChange={(e) => setRawUrls(e.target.value)}
               rows={6}
@@ -129,10 +129,11 @@ export function SitemapBuilderTool() {
               )}
             </CardHeader>
             <CardContent className="space-y-3">
-              {entries.map((entry) => (
+              {entries.map((entry, i) => (
                 <div key={entry.id} className="space-y-2 rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2">
-                    <Input
+                    <Input aria-label={`URL ${i + 1}`}
+                    aria-invalid={entry.url.trim() !== "" && !isValidUrl(entry.url)}
                       value={entry.url}
                       onChange={(e) => updateEntry(entry.id, { url: e.target.value })}
                       className={`flex-1 font-mono text-xs ${!isValidUrl(entry.url) ? "border-destructive" : ""}`}
@@ -142,7 +143,7 @@ export function SitemapBuilderTool() {
                     </Button>
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <Input
+                    <Input aria-label={`URL ${i + 1} last modified date`}
                       type="date"
                       value={entry.lastmod}
                       onChange={(e) => updateEntry(entry.id, { lastmod: e.target.value })}
@@ -152,7 +153,7 @@ export function SitemapBuilderTool() {
                       value={entry.changefreq}
                       onValueChange={(v) => updateEntry(entry.id, { changefreq: v as ChangeFreq })}
                     >
-                      <SelectTrigger className="text-xs">
+                      <SelectTrigger aria-label={`URL ${i + 1} change frequency`} className="text-xs">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -163,7 +164,7 @@ export function SitemapBuilderTool() {
                         ))}
                       </SelectContent>
                     </Select>
-                    <Input
+                    <Input aria-label={`URL ${i + 1} priority`}
                       type="number"
                       min={0}
                       max={1}

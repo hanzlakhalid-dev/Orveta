@@ -45,7 +45,7 @@ export function JsonFormatterTool() {
           )}
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="JSON input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={16}
@@ -54,7 +54,7 @@ export function JsonFormatterTool() {
           />
 
           {!result.success && (
-            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3.5">
+            <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3.5">
               <p className="text-sm font-medium text-destructive">{result.message}</p>
               {result.line !== null && (
                 <p className="mt-1 font-mono text-xs text-muted-foreground">

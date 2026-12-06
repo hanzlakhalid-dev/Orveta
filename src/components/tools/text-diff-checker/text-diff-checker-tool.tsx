@@ -43,7 +43,7 @@ export function TextDiffCheckerTool() {
             <CardDescription>{textA.split(/\r?\n/).length} lines</CardDescription>
           </CardHeader>
           <CardContent>
-            <Textarea
+            <Textarea aria-label="Original text"
               value={textA}
               onChange={(e) => setTextA(e.target.value)}
               rows={10}
@@ -59,7 +59,7 @@ export function TextDiffCheckerTool() {
             <CardDescription>{textB.split(/\r?\n/).length} lines</CardDescription>
           </CardHeader>
           <CardContent>
-            <Textarea
+            <Textarea aria-label="Changed text"
               value={textB}
               onChange={(e) => setTextB(e.target.value)}
               rows={10}

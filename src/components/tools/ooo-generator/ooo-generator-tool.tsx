@@ -120,7 +120,7 @@ export function OooGeneratorTool() {
           </div>
 
           {oooDateWarning(form) && (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
               {oooDateWarning(form)}
             </p>
           )}

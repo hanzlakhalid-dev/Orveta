@@ -54,7 +54,7 @@ export function AdCampaignEngineTool() {
           </div>
           <div className="w-full sm:w-48">
             <Select value={currency} onValueChange={setCurrency}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Currency">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

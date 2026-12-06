@@ -92,7 +92,7 @@ export function SvgToDataUriTool() {
             />
           </div>
 
-          <Textarea
+          <Textarea aria-label="SVG code"
             value={svgSource}
             onChange={(e) => setSvgSource(e.target.value)}
             placeholder="Or paste raw SVG XML here..."

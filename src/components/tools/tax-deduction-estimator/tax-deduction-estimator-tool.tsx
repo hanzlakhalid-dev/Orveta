@@ -90,26 +90,26 @@ export function TaxDeductionEstimatorTool() {
             <span className="col-span-4">Purpose</span>
             <span className="col-span-3">Deduction</span>
           </div>
-          {mileageEntries.map((entry) => {
+          {mileageEntries.map((entry, i) => {
             const rate = getMileageRate(entry.date);
             const entryDeduction = mileageEntryDeduction(entry);
             const rateCovered = isMileageDateCovered(entry.date);
             return (
               <div key={entry.id} className="grid grid-cols-12 items-center gap-3">
-                <Input
+                <Input aria-label={`Trip ${i + 1} date`}
                   type="date"
                   className="col-span-6 sm:col-span-3"
                   value={entry.date}
                   onChange={(e) => updateMileage(entry.id, { date: e.target.value })}
                 />
-                <Input
+                <Input aria-label={`Trip ${i + 1} miles`}
                   type="number"
                   min={0}
                   className="col-span-6 sm:col-span-2"
                   value={entry.miles}
                   onChange={(e) => updateMileage(entry.id, { miles: Number(e.target.value) })}
                 />
-                <Input
+                <Input aria-label={`Trip ${i + 1} purpose`}
                   placeholder="Client meeting"
                   className="col-span-12 sm:col-span-4"
                   value={entry.purpose}
@@ -155,7 +155,7 @@ export function TaxDeductionEstimatorTool() {
           </Button>
         </CardHeader>
         <CardContent className="space-y-3">
-          {expenseEntries.map((entry) => {
+          {expenseEntries.map((entry, i) => {
             const entryDeduction = expenseEntryDeduction(entry);
             return (
               <div key={entry.id} className="grid grid-cols-12 items-center gap-3">
@@ -164,7 +164,7 @@ export function TaxDeductionEstimatorTool() {
                     value={entry.category}
                     onValueChange={(v) => updateExpense(entry.id, { category: v as ExpenseCategory })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={`Expense ${i + 1} category`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -176,13 +176,13 @@ export function TaxDeductionEstimatorTool() {
                     </SelectContent>
                   </Select>
                 </div>
-                <Input
+                <Input aria-label={`Expense ${i + 1} description`}
                   placeholder="Description"
                   className="col-span-7 sm:col-span-4"
                   value={entry.description}
                   onChange={(e) => updateExpense(entry.id, { description: e.target.value })}
                 />
-                <Input
+                <Input aria-label={`Expense ${i + 1} amount`}
                   type="number"
                   min={0}
                   step="0.01"

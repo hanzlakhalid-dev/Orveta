@@ -52,15 +52,15 @@ export function PodcastFileSizeEstimatorTool() {
             <Label>Duration</Label>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Input type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} placeholder="0" />
+                <Input aria-label="Hours" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} placeholder="0" />
                 <p className="mt-1 text-center text-[11px] text-muted-foreground">hours</p>
               </div>
               <div>
-                <Input type="number" min={0} max={59} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="45" />
+                <Input aria-label="Minutes" type="number" min={0} max={59} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="45" />
                 <p className="mt-1 text-center text-[11px] text-muted-foreground">minutes</p>
               </div>
               <div>
-                <Input type="number" min={0} max={59} value={seconds} onChange={(e) => setSeconds(e.target.value)} placeholder="0" />
+                <Input aria-label="Seconds" type="number" min={0} max={59} value={seconds} onChange={(e) => setSeconds(e.target.value)} placeholder="0" />
                 <p className="mt-1 text-center text-[11px] text-muted-foreground">seconds</p>
               </div>
             </div>
@@ -91,7 +91,7 @@ export function PodcastFileSizeEstimatorTool() {
             <div className="space-y-1.5">
               <Label>Bitrate</Label>
               <Select value={bitrateKbps} onValueChange={setBitrateKbps}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Bitrate">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -108,7 +108,7 @@ export function PodcastFileSizeEstimatorTool() {
               <div className="space-y-1.5">
                 <Label>Sample rate</Label>
                 <Select value={sampleRateHz} onValueChange={setSampleRateHz}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Sample rate">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -120,7 +120,7 @@ export function PodcastFileSizeEstimatorTool() {
               <div className="space-y-1.5">
                 <Label>Bit depth</Label>
                 <Select value={bitDepth} onValueChange={setBitDepth}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Bit depth">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

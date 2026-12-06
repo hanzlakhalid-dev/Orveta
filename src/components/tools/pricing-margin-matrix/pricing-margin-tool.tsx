@@ -109,7 +109,7 @@ export function PricingMarginTool() {
         </CardHeader>
         <CardContent>
           {isInvalid ? (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+            <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
               Your target margin plus payment fees exceed 100% — no price can satisfy this. Lower
               the target margin or fee percentage.
             </p>

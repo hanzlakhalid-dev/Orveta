@@ -44,7 +44,7 @@ export function EmailRecordValidatorTool() {
           </Tabs>
 
           {type === "spf" ? (
-            <Textarea
+            <Textarea aria-label="SPF record"
               value={spfInput}
               onChange={(e) => setSpfInput(e.target.value)}
               rows={6}
@@ -52,7 +52,7 @@ export function EmailRecordValidatorTool() {
               className="font-mono text-xs"
             />
           ) : (
-            <Textarea
+            <Textarea aria-label="DKIM record"
               value={dkimInput}
               onChange={(e) => setDkimInput(e.target.value)}
               rows={6}

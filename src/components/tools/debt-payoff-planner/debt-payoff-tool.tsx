@@ -64,10 +64,10 @@ export function DebtPayoffTool() {
             </Button>
           </CardHeader>
           <CardContent className="space-y-4">
-            {debts.map((debt) => (
+            {debts.map((debt, i) => (
               <div key={debt.id} className="space-y-2 rounded-lg border border-border p-3.5">
                 <div className="flex items-center gap-2">
-                  <Input
+                  <Input aria-label={`Debt ${i + 1} name`}
                     value={debt.name}
                     onChange={(e) => updateDebt(debt.id, { name: e.target.value })}
                     className="flex-1"
@@ -85,7 +85,7 @@ export function DebtPayoffTool() {
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <div className="col-span-2 space-y-1 sm:col-span-1">
                     <Label className="text-xs text-muted-foreground">Balance</Label>
-                    <Input
+                    <Input aria-label={`Debt ${i + 1} balance`}
                       type="number"
                       min={0}
                       value={debt.balance}
@@ -94,7 +94,7 @@ export function DebtPayoffTool() {
                   </div>
                   <div className="space-y-1">
                     <Label className="text-xs text-muted-foreground">APR (%)</Label>
-                    <Input
+                    <Input aria-label={`Debt ${i + 1} interest rate (APR %)`}
                       type="number"
                       min={0}
                       step="0.1"
@@ -104,7 +104,7 @@ export function DebtPayoffTool() {
                   </div>
                   <div className="space-y-1">
                     <Label className="text-xs text-muted-foreground">Min payment</Label>
-                    <Input
+                    <Input aria-label={`Debt ${i + 1} minimum payment`}
                       type="number"
                       min={0}
                       value={debt.minPayment}

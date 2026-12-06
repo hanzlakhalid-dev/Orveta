@@ -209,7 +209,7 @@ function SelectField({
     <div className="space-y-1.5">
       <Label className="font-mono text-xs">{label}</Label>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger>
+        <SelectTrigger aria-label={label}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -248,7 +248,7 @@ function SliderField({
           {unit}
         </span>
       </div>
-      <input
+      <input aria-label={label}
         type="range"
         min={min}
         max={max}

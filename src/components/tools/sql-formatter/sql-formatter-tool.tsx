@@ -25,7 +25,7 @@ export function SqlFormatterTool() {
           <CardDescription>Paste a messy or single-line query.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
+          <Textarea aria-label="SQL query"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={14}
