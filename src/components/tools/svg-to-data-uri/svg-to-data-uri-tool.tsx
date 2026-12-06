@@ -66,6 +66,15 @@ export function SvgToDataUriTool() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Choose an SVG file to upload"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onDrop={onDrop}
             onDragOver={(e) => {
               e.preventDefault();

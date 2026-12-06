@@ -68,6 +68,15 @@ export function CsvDuplicateCleanerTool() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Choose a CSV file to upload"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onDragOver={(e) => {
               e.preventDefault();
               setIsDragging(true);

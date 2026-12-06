@@ -65,6 +65,15 @@ export function PdfMetadataExtractorTool() {
         </CardHeader>
         <CardContent>
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Choose a PDF file to inspect"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onDragOver={(e) => {
               e.preventDefault();
               setIsDragging(true);

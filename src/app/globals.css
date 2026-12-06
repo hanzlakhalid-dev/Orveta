@@ -86,6 +86,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Keeps a focused or linked element from hiding under the sticky header (64px tall). */
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;
