@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 const riskBandStyles = {
   Low: "text-success border-success/30 bg-success/5",
-  Moderate: "text-spark border-spark/30 bg-spark/5",
+  Moderate: "text-warning border-spark/30 bg-spark/5",
   High: "text-orange-500 border-orange-500/30 bg-orange-500/5",
   "Very High": "text-destructive border-destructive/30 bg-destructive/5",
 };
@@ -126,7 +126,7 @@ export function ContractorClassifierTool() {
         </Card>
 
         <div className="flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-          <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+          <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           <p className="text-xs leading-relaxed text-muted-foreground">
             This reflects common IRS common-law factors and is not a legal determination. Some
             states (California among them) apply a stricter "ABC test" where even minor company

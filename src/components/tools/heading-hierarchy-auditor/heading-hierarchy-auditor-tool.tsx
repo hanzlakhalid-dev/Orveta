@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const SEVERITY_STYLES: Record<string, string> = {
   error: "border-destructive/30 bg-destructive/5 text-destructive",
-  warning: "border-spark/30 bg-spark/5 text-spark",
+  warning: "border-spark/30 bg-spark/5 text-warning",
   info: "border-border bg-secondary/30 text-foreground",
 };
 
@@ -79,7 +79,7 @@ export function HeadingHierarchyAuditorTool() {
                   style={{ paddingLeft: `${(h.level - 1) * 16}px` }}
                   className="flex items-center gap-2 rounded px-2 py-1 text-sm"
                 >
-                  <Badge variant="outline" className="shrink-0 font-mono text-[10px]">
+                  <Badge variant="outline" className="shrink-0 font-mono text-xs">
                     H{h.level}
                   </Badge>
                   <span className={cn("truncate", h.text ? "text-foreground" : "italic text-muted-foreground")}>

@@ -90,15 +90,15 @@ export function UrlStripperTool() {
                         <div className="flex items-center gap-2">
                           <span className="truncate font-mono text-xs text-foreground">{p.key}</span>
                           {p.isTracking && (
-                            <Badge variant="spark" className="shrink-0 text-[10px]">
+                            <Badge variant="spark" className="shrink-0 text-xs">
                               tracking
                             </Badge>
                           )}
                         </div>
-                        <p className="truncate font-mono text-[11px] text-muted-foreground">{p.value || "(empty)"}</p>
+                        <p className="truncate font-mono text-xs text-muted-foreground">{p.value || "(empty)"}</p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-[11px] text-muted-foreground">{isRemoved ? "Remove" : "Keep"}</span>
+                        <span className="text-xs text-muted-foreground">{isRemoved ? "Remove" : "Keep"}</span>
                         <Switch aria-label={`Remove ${p.key}`} checked={!isRemoved} onCheckedChange={() => toggleParam(p.key, isRemoved)} />
                       </div>
                     </div>

@@ -105,15 +105,15 @@ export function StreamBitrateMatrixTool() {
                     {result.isEstimate ? "≈ " : ""}
                     {result.videoKbps}
                   </p>
-                  <p className="text-[11px] text-muted-foreground">Video (kbps)</p>
+                  <p className="text-xs text-muted-foreground">Video (kbps)</p>
                 </div>
                 <div className="rounded-lg border border-border bg-secondary/30 p-3 text-center">
                   <p className="text-lg font-semibold text-foreground">{result.audioKbps}</p>
-                  <p className="text-[11px] text-muted-foreground">Audio (kbps)</p>
+                  <p className="text-xs text-muted-foreground">Audio (kbps)</p>
                 </div>
                 <div className="rounded-lg border border-border bg-secondary/30 p-3 text-center">
                   <p className="text-lg font-semibold text-foreground">{result.totalKbps}</p>
-                  <p className="text-[11px] text-muted-foreground">Total (kbps)</p>
+                  <p className="text-xs text-muted-foreground">Total (kbps)</p>
                 </div>
               </div>
 

@@ -105,7 +105,7 @@ export function TextDiffCheckerTool() {
         </CardHeader>
         <CardContent>
           {result.truncated && (
-            <p className="mb-3 rounded-lg border border-spark/30 bg-spark/5 p-3 text-xs text-spark">
+            <p className="mb-3 rounded-lg border border-spark/30 bg-spark/5 p-3 text-xs text-warning">
               These blocks are large enough that a detailed {granularity}-level diff would be slow — showing a
               simplified remove/add view instead. Try line or word mode for big pastes.
             </p>

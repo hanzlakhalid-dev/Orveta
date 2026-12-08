@@ -127,11 +127,11 @@ export function TaxDeductionEstimatorTool() {
                     <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </div>
-                <p className="col-span-12 -mt-1 pl-1 text-[11px] text-muted-foreground sm:col-span-12">
+                <p className="col-span-12 -mt-1 pl-1 text-xs text-muted-foreground sm:col-span-12">
                   Rate applied: {formatCurrency(rate, "USD")}/mile
                 </p>
                 {!rateCovered && (
-                  <p className="col-span-12 -mt-1 pl-1 text-[11px] text-spark sm:col-span-12">
+                  <p className="col-span-12 -mt-1 pl-1 text-xs text-warning sm:col-span-12">
                     This tool only holds IRS rates for 2025 and 2026. For this date it uses the latest rate it has
                     (the 2026 July to December rate), which may not be the correct rate. Check the IRS rate for
                     that year.
@@ -245,7 +245,7 @@ export function TaxDeductionEstimatorTool() {
           </div>
 
           <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <p className="text-xs leading-relaxed text-muted-foreground">
               This is an estimate for planning purposes, not tax advice. Whether a specific
               expense qualifies as deductible depends on your situation — confirm with a tax

@@ -155,7 +155,7 @@ export function InfluencerRateCalculatorTool() {
         <CardContent>
           {result.isGiftedRange && (
             <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-              <Gift aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+              <Gift aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
               <p className="text-xs leading-relaxed text-muted-foreground">
                 At this follower count, gifted-only collaborations (free product, no cash fee) are
                 common in the industry — though that doesn't mean you have to accept unpaid work

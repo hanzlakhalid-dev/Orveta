@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const SEVERITY_STYLES: Record<string, string> = {
   error: "border-destructive/30 bg-destructive/5 text-destructive",
-  warning: "border-spark/30 bg-spark/5 text-spark",
+  warning: "border-spark/30 bg-spark/5 text-warning",
   info: "border-border bg-secondary/30 text-foreground",
 };
 

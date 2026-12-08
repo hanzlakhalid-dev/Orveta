@@ -67,7 +67,7 @@ export function BrandNameSearchTool() {
                   {phonetic.map((v) => (
                     <li key={v.label} className="flex items-center justify-between gap-2 rounded-lg border border-border p-2.5">
                       <span className="font-mono text-sm text-foreground">{v.value}</span>
-                      <Badge variant="secondary" className="shrink-0 text-[10px]">{v.label}</Badge>
+                      <Badge variant="secondary" className="shrink-0 text-xs">{v.label}</Badge>
                     </li>
                   ))}
                 </ul>
@@ -85,7 +85,7 @@ export function BrandNameSearchTool() {
                 {lookalikes.map((v) => (
                   <li key={v.label} className="flex items-center justify-between gap-2 rounded-lg border border-border p-2.5">
                     <span className="font-mono text-sm text-foreground">{v.value}</span>
-                    <Badge variant="secondary" className="shrink-0 text-[10px]">{v.label}</Badge>
+                    <Badge variant="secondary" className="shrink-0 text-xs">{v.label}</Badge>
                   </li>
                 ))}
               </ul>

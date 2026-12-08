@@ -14,7 +14,7 @@ function valueClass(value: JsonValue): string {
     case "number":
       return "text-primary";
     case "boolean":
-      return "text-spark";
+      return "text-warning";
     default:
       return "text-foreground";
   }

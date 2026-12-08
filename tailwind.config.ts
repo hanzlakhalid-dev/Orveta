@@ -64,6 +64,7 @@ const config: Config = {
           foreground: "hsl(var(--signal-foreground))",
         },
         spark: "hsl(var(--spark))",
+        warning: "hsl(var(--warning))",
         success: "hsl(var(--success))",
       },
       borderRadius: {

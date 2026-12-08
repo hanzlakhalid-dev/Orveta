@@ -116,7 +116,7 @@ export function RetentionScheduleTool() {
           ) : (
             <>
               <div className="max-h-[420px] overflow-auto rounded-lg border border-border bg-secondary/40 p-4">
-                <pre className="whitespace-pre font-mono text-[11px] leading-relaxed text-foreground">
+                <pre className="whitespace-pre font-mono text-xs leading-relaxed text-foreground">
                   {scheduleText}
                 </pre>
               </div>
@@ -130,7 +130,7 @@ export function RetentionScheduleTool() {
             </>
           )}
           <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
             <p className="text-xs leading-relaxed text-muted-foreground">
               This is a generic starting-point template, not legal advice. Actual retention
               periods should reflect your specific legal obligations and jurisdiction — have a

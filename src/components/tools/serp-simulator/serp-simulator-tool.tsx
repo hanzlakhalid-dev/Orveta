@@ -130,7 +130,7 @@ export function SerpSimulatorTool() {
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-muted-foreground">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-muted-foreground">
                     {domain.charAt(0).toUpperCase() || "?"}
                   </span>
                   <span className="truncate text-xs text-success">{breadcrumb}</span>
@@ -196,7 +196,7 @@ function CharCount({
 }) {
   const statusStyles: Record<LimitStatus, string> = {
     good: "text-success",
-    warn: "text-spark",
+    warn: "text-warning",
     over: "text-destructive",
   };
 

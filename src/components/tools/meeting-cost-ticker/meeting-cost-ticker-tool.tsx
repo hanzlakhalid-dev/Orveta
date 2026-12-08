@@ -86,7 +86,7 @@ export function MeetingCostTickerTool() {
       <div className="lg:col-span-3">
         <div className="overflow-hidden rounded-2xl border border-border bg-foreground shadow-lg">
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="rounded-full border border-background/15 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-background/60">
+            <span className="rounded-full border border-background/15 px-3 py-1 font-mono text-xs font-medium uppercase tracking-widest text-background/60">
               {isRunning ? "Meeting in progress" : baseElapsedMs > 0 ? "Paused" : "Ready to start"}
             </span>
 

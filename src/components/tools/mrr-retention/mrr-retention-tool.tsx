@@ -203,7 +203,7 @@ function RetentionStat({
   return (
     <div className={cn("rounded-lg border p-3.5", good ? "border-success/30 bg-success/5" : "border-spark/30 bg-spark/5")}>
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className={cn("mt-1 font-mono text-xl font-bold", good ? "text-success" : "text-spark")}>{value}</p>
+      <p className={cn("mt-1 font-mono text-xl font-bold", good ? "text-success" : "text-warning")}>{value}</p>
     </div>
   );
 }

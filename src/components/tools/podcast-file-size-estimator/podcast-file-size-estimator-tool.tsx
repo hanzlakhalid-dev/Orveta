@@ -53,15 +53,15 @@ export function PodcastFileSizeEstimatorTool() {
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <Input aria-label="Hours" type="number" min={0} value={hours} onChange={(e) => setHours(e.target.value)} placeholder="0" />
-                <p className="mt-1 text-center text-[11px] text-muted-foreground">hours</p>
+                <p className="mt-1 text-center text-xs text-muted-foreground">hours</p>
               </div>
               <div>
                 <Input aria-label="Minutes" type="number" min={0} max={59} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="45" />
-                <p className="mt-1 text-center text-[11px] text-muted-foreground">minutes</p>
+                <p className="mt-1 text-center text-xs text-muted-foreground">minutes</p>
               </div>
               <div>
                 <Input aria-label="Seconds" type="number" min={0} max={59} value={seconds} onChange={(e) => setSeconds(e.target.value)} placeholder="0" />
-                <p className="mt-1 text-center text-[11px] text-muted-foreground">seconds</p>
+                <p className="mt-1 text-center text-xs text-muted-foreground">seconds</p>
               </div>
             </div>
           </div>

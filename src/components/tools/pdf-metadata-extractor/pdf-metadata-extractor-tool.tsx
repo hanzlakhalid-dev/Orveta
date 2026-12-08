@@ -128,18 +128,18 @@ export function PdfMetadataExtractorTool() {
                   <p className="text-xl font-semibold text-foreground">
                     {arePagesReadable(result) ? result.pageCount : "Not readable"}
                   </p>
-                  <p className="text-[11px] text-muted-foreground">Pages</p>
+                  <p className="text-xs text-muted-foreground">Pages</p>
                 </div>
                 <div className="rounded-lg border border-border bg-secondary/30 p-3 text-center">
                   <p className="text-xl font-semibold text-foreground">{formatBytes(result.fileSizeBytes)}</p>
-                  <p className="text-[11px] text-muted-foreground">File size</p>
+                  <p className="text-xs text-muted-foreground">File size</p>
                 </div>
               </div>
 
               {result.mayBeIncomplete && (
                 <div className="flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3">
-                  <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
-                  <p className="text-xs leading-relaxed text-spark">
+                  <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                  <p className="text-xs leading-relaxed text-warning">
                     {arePagesReadable(result)
                       ? "This PDF uses compressed object streams, so some page details may not be visible to this in-browser scan — the numbers above may be incomplete for this specific file."
                       : "This PDF keeps its page information in compressed object streams, which this in-browser scan can't read, so the page count and page sizes can't be shown. The file size is correct."}

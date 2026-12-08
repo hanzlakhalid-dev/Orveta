@@ -37,7 +37,7 @@ export function ToolExplorer() {
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder="find --tool invoice, ooo reply, freelance rate..."
-          className="flex-1 bg-transparent font-mono text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+          className="flex-1 bg-transparent font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
         {query === "" && <span className="h-4 w-[7px] shrink-0 animate-blink bg-primary" aria-hidden />}
       </div>

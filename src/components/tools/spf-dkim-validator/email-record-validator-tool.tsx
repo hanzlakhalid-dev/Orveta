@@ -107,7 +107,7 @@ export function EmailRecordValidatorTool() {
                   {issue.severity === "error" ? (
                     <XCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                   ) : (
-                    <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+                    <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                   )}
                   <span>{issue.message}</span>
                 </li>

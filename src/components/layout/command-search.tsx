@@ -62,7 +62,7 @@ export function CommandSearch() {
           <Search aria-hidden="true" className="h-4 w-4" />
           Search tools&hellip;
         </span>
-        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-xs font-medium text-muted-foreground">
           &#8984;K
         </kbd>
       </Button>
@@ -98,7 +98,7 @@ export function CommandSearch() {
               placeholder={`Search ${tools.length} tools… try 'invoice' or 'rate'`}
               className="flex h-14 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
-            <kbd className="hidden shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
+            <kbd className="hidden shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground sm:block">
               ESC
             </kbd>
           </div>
