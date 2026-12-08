@@ -11,6 +11,8 @@ import { Switch } from "@/components/ui/switch";
 import { CopyButton } from "@/components/tools/copy-button";
 import { parseCsv, findDuplicates, toCsvText, sampleCsv } from "@/lib/generators/csv-duplicate-cleaner";
 import { cn } from "@/lib/utils";
+import { startSlowReadNotice } from "@/lib/slow-read-notice";
+import { toast } from "sonner";
 
 export function CsvDuplicateCleanerTool() {
   const [input, setInput] = React.useState(sampleCsv);
@@ -27,8 +29,14 @@ export function CsvDuplicateCleanerTool() {
   const cleanedCsv = toCsvText(parsed.headers, result.cleanedRows);
 
   function loadFile(file: File) {
+    const done = startSlowReadNotice(file);
     const reader = new FileReader();
+    reader.onerror = () => {
+      done();
+      toast.error("Couldn't read that file. Try again, or try a different copy of the file.");
+    };
     reader.onload = () => {
+      done();
       if (typeof reader.result === "string") {
         setInput(reader.result);
         setKeyColumns({});

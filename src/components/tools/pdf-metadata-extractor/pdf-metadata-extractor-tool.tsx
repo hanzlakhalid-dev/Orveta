@@ -5,6 +5,7 @@ import { FileDigit, UploadCloud, AlertTriangle } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { startSlowReadNotice } from "@/lib/slow-read-notice";
 import {
   inspectPdfBytes,
   arePagesReadable,
@@ -37,13 +38,16 @@ export function PdfMetadataExtractorTool() {
       );
       return;
     }
+    const done = startSlowReadNotice(file);
     const reader = new FileReader();
     reader.onload = () => {
+      done();
       if (reader.result instanceof ArrayBuffer) {
         setResult(inspectPdfBytes(new Uint8Array(reader.result)));
       }
     };
     reader.onerror = () => {
+      done();
       setResult(unreadableFileResult(file.size, "The browser could not read this file. Try again, or try a different copy of the file."));
     };
     reader.readAsArrayBuffer(file);

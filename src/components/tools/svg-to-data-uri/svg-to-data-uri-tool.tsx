@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
+import { startSlowReadNotice } from "@/lib/slow-read-notice";
 import { UploadCloud, RotateCcw } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -33,11 +34,16 @@ export function SvgToDataUriTool() {
       toast.error("That doesn't look like an .svg file.");
       return;
     }
+    const done = startSlowReadNotice(file);
     const reader = new FileReader();
     reader.onload = () => {
+      done();
       if (typeof reader.result === "string") setSvgSource(reader.result);
     };
-    reader.onerror = () => toast.error("Couldn't read that file.");
+    reader.onerror = () => {
+      done();
+      toast.error("Couldn't read that file.");
+    };
     reader.readAsText(file);
   }
 

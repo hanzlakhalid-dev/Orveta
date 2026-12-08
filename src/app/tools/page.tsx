@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { ToolCard } from "@/components/tools/tool-card";
 import { ToolsListing } from "@/components/tools/tools-listing";
+import { tools } from "@/lib/tools-registry";
 import { siteConfig } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -10,6 +12,20 @@ export const metadata: Metadata = buildPageMetadata({
   description: `Browse every free tool on ${siteConfig.name} across business, developer, finance, marketing, security and utility — no sign-up needed.`,
   path: "/tools",
 });
+
+/**
+ * Shown while the interactive list loads. It is the full list of tools as plain links, so the page is never
+ * empty (also for search engines and slow connections) and nothing jumps when the filters appear.
+ */
+function ToolsGridFallback() {
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <ToolCard key={tool.slug} tool={tool} />
+      ))}
+    </div>
+  );
+}
 
 export default function ToolsPage() {
   return (
@@ -24,7 +40,7 @@ export default function ToolsPage() {
       </div>
 
       <div className="mt-10">
-        <Suspense fallback={null}>
+        <Suspense fallback={<ToolsGridFallback />}>
           <ToolsListing />
         </Suspense>
       </div>
