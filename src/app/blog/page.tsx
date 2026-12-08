@@ -29,6 +29,7 @@ export default function BlogIndexPage() {
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="sr-only">Articles</h2>
         {sorted.map((post) => (
           <BlogPostCard key={post.slug} post={post} />
         ))}

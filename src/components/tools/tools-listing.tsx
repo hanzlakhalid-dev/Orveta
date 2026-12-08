@@ -38,7 +38,7 @@ export function ToolsListing() {
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -91,7 +91,7 @@ export function ToolsListing() {
         })}
       </div>
 
-      <p className="mt-6 text-sm text-muted-foreground">
+      <p role="status" className="mt-6 text-sm text-muted-foreground">
         {results.length} tool{results.length === 1 ? "" : "s"} found
       </p>
 
@@ -106,6 +106,7 @@ export function ToolsListing() {
         </div>
       ) : (
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="sr-only">Tools</h2>
           {results.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}

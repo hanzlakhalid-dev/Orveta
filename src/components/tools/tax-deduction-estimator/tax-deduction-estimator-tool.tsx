@@ -79,7 +79,7 @@ export function TaxDeductionEstimatorTool() {
             <CardDescription>The correct IRS rate is applied automatically based on each trip's date.</CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={() => setMileageEntries((prev) => [...prev, newMileageEntry()])}>
-            <Plus className="h-4 w-4" />
+            <Plus aria-hidden="true" className="h-4 w-4" />
             Add trip
           </Button>
         </CardHeader>
@@ -124,7 +124,7 @@ export function TaxDeductionEstimatorTool() {
                     aria-label="Remove trip"
                     disabled={mileageEntries.length === 1}
                   >
-                    <Trash2 className="h-4 w-4 text-muted-foreground" />
+                    <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </div>
                 <p className="col-span-12 -mt-1 pl-1 text-[11px] text-muted-foreground sm:col-span-12">
@@ -150,7 +150,7 @@ export function TaxDeductionEstimatorTool() {
             <CardDescription>Business meals are automatically limited to 50% deductible.</CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={() => setExpenseEntries((prev) => [...prev, newExpenseEntry()])}>
-            <Plus className="h-4 w-4" />
+            <Plus aria-hidden="true" className="h-4 w-4" />
             Add expense
           </Button>
         </CardHeader>
@@ -199,7 +199,7 @@ export function TaxDeductionEstimatorTool() {
                     aria-label="Remove expense"
                     disabled={expenseEntries.length === 1}
                   >
-                    <Trash2 className="h-4 w-4 text-muted-foreground" />
+                    <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </div>
               </div>
@@ -239,13 +239,13 @@ export function TaxDeductionEstimatorTool() {
               }}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset
             </Button>
           </div>
 
           <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
             <p className="text-xs leading-relaxed text-muted-foreground">
               This is an estimate for planning purposes, not tax advice. Whether a specific
               expense qualifies as deductible depends on your situation — confirm with a tax

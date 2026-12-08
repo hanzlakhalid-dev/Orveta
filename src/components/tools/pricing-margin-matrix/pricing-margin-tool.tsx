@@ -96,7 +96,7 @@ export function PricingMarginTool() {
             </div>
           </div>
           <Button variant="ghost" onClick={() => setInput(defaultPricingInput)} className="text-muted-foreground">
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset form
           </Button>
         </CardContent>
@@ -104,7 +104,7 @@ export function PricingMarginTool() {
 
       <Card className="h-fit lg:sticky lg:top-24">
         <CardHeader className="flex flex-row items-center gap-2">
-          <Tag className="h-4 w-4 text-primary" />
+          <Tag aria-hidden="true" className="h-4 w-4 text-primary" />
           <CardTitle>Required listing price</CardTitle>
         </CardHeader>
         <CardContent>

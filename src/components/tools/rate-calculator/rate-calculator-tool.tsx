@@ -147,7 +147,7 @@ export function RateCalculatorTool() {
               onClick={() => setForm(defaultRateForm)}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset form
             </Button>
           </CardContent>

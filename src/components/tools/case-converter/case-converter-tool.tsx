@@ -39,7 +39,7 @@ export function CaseConverterTool() {
             placeholder="10 Best Coffee Shops in New York City!"
           />
           <Button variant="ghost" onClick={() => setInput(sampleCaseInput)} className="text-muted-foreground">
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Load sample
           </Button>
         </CardContent>
@@ -48,7 +48,7 @@ export function CaseConverterTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Link2 className="h-4 w-4 text-primary" />
+            <Link2 aria-hidden="true" className="h-4 w-4 text-primary" />
             URL slug
           </CardTitle>
           <CardDescription>Clean, lowercase, hyphenated — ready to drop into a URL.</CardDescription>
@@ -68,7 +68,7 @@ export function CaseConverterTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CaseSensitive className="h-4 w-4 text-primary" />
+            <CaseSensitive aria-hidden="true" className="h-4 w-4 text-primary" />
             Other formats
           </CardTitle>
         </CardHeader>

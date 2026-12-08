@@ -142,7 +142,7 @@ export function PodcastFileSizeEstimatorTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Podcast className="h-4 w-4 text-primary" />
+            <Podcast aria-hidden="true" className="h-4 w-4 text-primary" />
             Estimated size
           </CardTitle>
           <CardDescription>Based on the settings on the left.</CardDescription>

@@ -249,7 +249,7 @@ export function InvoiceBuilderTool() {
               <CardDescription>Add each product or service you're billing for.</CardDescription>
             </div>
             <Button variant="outline" size="sm" onClick={addItem}>
-              <Plus className="h-4 w-4" />
+              <Plus aria-hidden="true" className="h-4 w-4" />
               Add item
             </Button>
           </CardHeader>
@@ -296,7 +296,7 @@ export function InvoiceBuilderTool() {
                     aria-label="Remove item"
                     disabled={form.items.length === 1}
                   >
-                    <Trash2 className="h-4 w-4 text-muted-foreground" />
+                    <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </div>
               </div>
@@ -347,7 +347,7 @@ export function InvoiceBuilderTool() {
               onClick={() => setForm(defaultInvoiceForm())}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset form
             </Button>
           </CardContent>
@@ -396,7 +396,7 @@ export function InvoiceBuilderTool() {
 
             <div className="flex flex-col gap-2 pt-2">
               <Button onClick={handleDownload} disabled={isGenerating}>
-                {isGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                {isGenerating ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Download aria-hidden="true" className="h-4 w-4" />}
                 Download PDF
               </Button>
               <CopyButton

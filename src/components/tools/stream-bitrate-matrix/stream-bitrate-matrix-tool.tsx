@@ -87,7 +87,7 @@ export function StreamBitrateMatrixTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Radio className="h-4 w-4 text-primary" />
+            <Radio aria-hidden="true" className="h-4 w-4 text-primary" />
             Recommended settings
           </CardTitle>
           <CardDescription>Encoder settings to punch into OBS.</CardDescription>
@@ -126,9 +126,9 @@ export function StreamBitrateMatrixTool() {
                 )}
               >
                 {result.uploadIsSufficient ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                 ) : (
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                 )}
                 <p className="leading-relaxed">
                   {result.uploadIsSufficient

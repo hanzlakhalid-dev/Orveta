@@ -102,7 +102,7 @@ export function AdCampaignEngineTool() {
             onClick={() => setInput(defaultCampaignInput)}
             className="mt-4 text-muted-foreground"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset form
           </Button>
         </CardContent>
@@ -199,7 +199,7 @@ function Block({
         ))}
       </CardContent>
       {!isLast && (
-        <ArrowRight className="absolute -right-5 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-muted-foreground/40 lg:block" />
+        <ArrowRight aria-hidden="true" className="absolute -right-5 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-muted-foreground/40 lg:block" />
       )}
     </Card>
   );

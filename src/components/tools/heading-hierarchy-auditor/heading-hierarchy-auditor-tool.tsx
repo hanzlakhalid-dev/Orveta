@@ -45,7 +45,7 @@ export function HeadingHierarchyAuditorTool() {
             placeholder="<h1>Page title</h1>&#10;<h2>Section</h2>"
           />
           <Button variant="ghost" onClick={() => setInput(sampleHeadingHtml)} className="text-muted-foreground">
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Load sample
           </Button>
         </CardContent>
@@ -55,7 +55,7 @@ export function HeadingHierarchyAuditorTool() {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <ListTree className="h-4 w-4 text-primary" />
+              <ListTree aria-hidden="true" className="h-4 w-4 text-primary" />
               Heading tree
             </CardTitle>
             <CardDescription>{result.headings.length} headings found.</CardDescription>
@@ -94,7 +94,7 @@ export function HeadingHierarchyAuditorTool() {
             {result.issues.length === 0 ? (
               result.headings.length > 0 && (
                 <div className="flex items-center gap-2.5 rounded-lg border border-success/30 bg-success/5 p-4 text-sm text-success">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
                   Clean hierarchy — no skipped levels or missing text.
                 </div>
               )
@@ -103,7 +103,7 @@ export function HeadingHierarchyAuditorTool() {
                 const Icon = SEVERITY_ICON[issue.severity];
                 return (
                   <div key={idx} className={cn("flex items-start gap-2.5 rounded-lg border p-3 text-sm", SEVERITY_STYLES[issue.severity])}>
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                    <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                     <p className="leading-relaxed">{issue.message}</p>
                   </div>
                 );

@@ -40,7 +40,7 @@ export function SafeZoneVisualizerTool() {
               onClick={() => fileInputRef.current?.click()}
               className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border p-6 text-center transition-colors hover:border-primary/40"
             >
-              <UploadCloud className="h-5 w-5 text-muted-foreground" />
+              <UploadCloud aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
               <p className="text-sm text-foreground">Upload a still frame or cover image</p>
               <input
                 ref={fileInputRef}
@@ -146,7 +146,7 @@ export function SafeZoneVisualizerTool() {
         </Card>
 
         <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-border bg-secondary/40 p-3.5">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+          <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
           <p className="text-xs leading-relaxed text-muted-foreground">
             These are rounded, illustrative approximations based on commonly published guidance —
             not exact pixel specs. All three platforms update their UI overlays periodically

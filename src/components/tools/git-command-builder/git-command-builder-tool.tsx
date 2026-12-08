@@ -61,7 +61,7 @@ export function GitCommandBuilderTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-primary" />
+            <GitBranch aria-hidden="true" className="h-4 w-4 text-primary" />
             {scenario.label}
           </CardTitle>
           <CardDescription>{scenario.description}</CardDescription>

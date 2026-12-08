@@ -120,12 +120,12 @@ export function NdaBuilderTool() {
           <div className="mt-4 flex flex-wrap gap-3">
             <CopyButton getText={() => ndaText} successMessage="NDA draft copied" />
             <Button variant="outline" onClick={handleDownload}>
-              <Download className="h-4 w-4" />
+              <Download aria-hidden="true" className="h-4 w-4" />
               Download .txt
             </Button>
           </div>
           <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3.5">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
             <p className="text-xs leading-relaxed text-muted-foreground">
               This is a generic starting-point template, not legal advice. Have a lawyer review
               and adapt it before using it as a binding agreement.

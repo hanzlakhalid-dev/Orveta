@@ -35,7 +35,7 @@ export function CopyButton({
 
   return (
     <Button variant={variant} onClick={handleClick} {...props}>
-      {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+      {copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
       {copied ? "Copied" : label}
     </Button>
   );

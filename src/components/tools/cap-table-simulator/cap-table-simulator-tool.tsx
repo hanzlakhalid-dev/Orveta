@@ -62,11 +62,11 @@ export function CapTableSimulatorTool() {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         <Button onClick={addSafe} variant="outline">
-          <Plus className="h-4 w-4" />
+          <Plus aria-hidden="true" className="h-4 w-4" />
           Add SAFE / Note
         </Button>
         <Button onClick={addPriced} variant="outline">
-          <Plus className="h-4 w-4" />
+          <Plus aria-hidden="true" className="h-4 w-4" />
           Add priced round
         </Button>
         <Button
@@ -74,7 +74,7 @@ export function CapTableSimulatorTool() {
           onClick={() => setRounds([newSafeRound(1), newPricedRound(1)])}
           className="text-muted-foreground"
         >
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw aria-hidden="true" className="h-4 w-4" />
           Reset
         </Button>
       </div>
@@ -99,7 +99,7 @@ export function CapTableSimulatorTool() {
                   <span className="text-xs text-muted-foreground">Round {i + 1}</span>
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => removeRound(round.id)} aria-label="Remove round">
-                  <Trash2 className="h-4 w-4 text-muted-foreground" />
+                  <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                 </Button>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -190,7 +190,7 @@ export function CapTableSimulatorTool() {
                   <p className="text-xs text-muted-foreground">Started at</p>
                   <p className="font-display text-2xl font-bold text-muted-foreground">{founderStart}%</p>
                 </div>
-                <TrendingDown className="h-5 w-5 text-muted-foreground" />
+                <TrendingDown aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground">Now</p>
                   <p className="font-display text-2xl font-bold text-primary">{founderEnd.toFixed(2)}%</p>

@@ -94,7 +94,7 @@ export function SerpSimulatorTool() {
           <div className="flex flex-wrap gap-3 pt-1">
             <CopyButton getText={summaryText} label="Copy metadata" successMessage="Metadata copied" />
             <Button variant="ghost" onClick={reset} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset
             </Button>
           </div>
@@ -111,11 +111,11 @@ export function SerpSimulatorTool() {
             <Tabs value={device} onValueChange={(v) => setDevice(v as Device)}>
               <TabsList>
                 <TabsTrigger value="desktop">
-                  <Monitor className="h-3.5 w-3.5" />
+                  <Monitor aria-hidden="true" className="h-3.5 w-3.5" />
                   <span className="ml-1.5 hidden sm:inline">Desktop</span>
                 </TabsTrigger>
                 <TabsTrigger value="mobile">
-                  <Smartphone className="h-3.5 w-3.5" />
+                  <Smartphone aria-hidden="true" className="h-3.5 w-3.5" />
                   <span className="ml-1.5 hidden sm:inline">Mobile</span>
                 </TabsTrigger>
               </TabsList>
@@ -159,7 +159,7 @@ export function SerpSimulatorTool() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-                <Sparkles className="h-3 w-3" />
+                <Sparkles aria-hidden="true" className="h-3 w-3" />
                 Simulated AI Overview
               </span>
             </div>

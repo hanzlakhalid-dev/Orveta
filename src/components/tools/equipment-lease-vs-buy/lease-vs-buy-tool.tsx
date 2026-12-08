@@ -122,7 +122,7 @@ export function LeaseVsBuyTool() {
               />
             </div>
             <Button variant="ghost" onClick={() => setInput(defaultLeaseVsBuyInput)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset form
             </Button>
           </CardContent>
@@ -160,12 +160,12 @@ export function LeaseVsBuyTool() {
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[420px] border-collapse text-sm">
+              <table aria-label="Cumulative cash flow by year" className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <th className="pb-3 pr-4">Year</th>
-                    <th className="pb-3 pr-4">Buy (cumulative)</th>
-                    <th className="pb-3">Lease (cumulative)</th>
+                    <th scope="col" className="pb-3 pr-4">Year</th>
+                    <th scope="col" className="pb-3 pr-4">Buy (cumulative)</th>
+                    <th scope="col" className="pb-3">Lease (cumulative)</th>
                   </tr>
                 </thead>
                 <tbody>

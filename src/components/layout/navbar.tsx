@@ -41,7 +41,7 @@ export function Navbar() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -63,21 +63,21 @@ export function Navbar() {
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link href="/tools">
               Browse tools
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </Button>
 
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-                <Menu className="h-5 w-5" />
+                <Menu aria-hidden="true" className="h-5 w-5" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="flex w-full flex-col sm:max-w-sm">
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
-              <nav className="mt-4 flex flex-col gap-1">
+              <nav aria-label="Main (mobile)" className="mt-4 flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <SheetClose asChild key={link.href}>
                     <Link
@@ -120,7 +120,7 @@ export function Navbar() {
                         href={`/tools/${tool.slug}`}
                         className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                       >
-                        <tool.icon className="h-4 w-4 text-primary" />
+                        <tool.icon aria-hidden="true" className="h-4 w-4 text-primary" />
                         {tool.name}
                       </Link>
                     </SheetClose>

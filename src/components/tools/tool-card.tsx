@@ -20,11 +20,11 @@ export function ToolCard({ tool, className }: { tool: Tool; className?: string }
       <div>
         <div className="flex items-start justify-between">
           <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-            <Icon className="h-5 w-5" />
+            <Icon aria-hidden="true" className="h-5 w-5" />
           </span>
           <div className="flex items-center gap-2">
             {tool.isNew && <Badge variant="spark">New</Badge>}
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
           </div>
         </div>
 

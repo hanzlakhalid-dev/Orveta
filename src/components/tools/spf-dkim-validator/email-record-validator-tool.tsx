@@ -66,7 +66,7 @@ export function EmailRecordValidatorTool() {
             onClick={() => (type === "spf" ? setSpfInput(sampleSpf) : setDkimInput(sampleDkim))}
             className="text-muted-foreground"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Load sample
           </Button>
         </CardContent>
@@ -77,12 +77,12 @@ export function EmailRecordValidatorTool() {
           <CardTitle>Analysis</CardTitle>
           {result.isValid ? (
             <Badge variant="success" className="gap-1">
-              <CheckCircle2 className="h-3 w-3" />
+              <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
               No errors
             </Badge>
           ) : (
             <Badge variant="outline" className="gap-1 border-destructive/40 text-destructive">
-              <XCircle className="h-3 w-3" />
+              <XCircle aria-hidden="true" className="h-3 w-3" />
               Has errors
             </Badge>
           )}
@@ -105,9 +105,9 @@ export function EmailRecordValidatorTool() {
                   )}
                 >
                   {issue.severity === "error" ? (
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                    <XCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                   ) : (
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+                    <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
                   )}
                   <span>{issue.message}</span>
                 </li>

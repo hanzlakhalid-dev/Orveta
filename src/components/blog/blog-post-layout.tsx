@@ -41,12 +41,12 @@ export function BlogPostLayout({ post, children }: { post: BlogPost; children: R
 
       <div className="border-b border-border bg-secondary/30">
         <div className="container py-10">
-          <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-foreground">Home</Link>
-            <ChevronRight className="h-3 w-3" />
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
             <Link href="/blog" className="hover:text-foreground">Blog</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground">{post.title}</span>
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
+            <span aria-current="page" className="text-foreground">{post.title}</span>
           </nav>
 
           <div className="mx-auto mt-5 max-w-2xl">
@@ -54,7 +54,7 @@ export function BlogPostLayout({ post, children }: { post: BlogPost; children: R
               <Badge variant="outline">{post.category}</Badge>
               <span className="text-xs text-muted-foreground">{formatDate(post.publishedDate)}</span>
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <Clock className="h-3 w-3" />
+                <Clock aria-hidden="true" className="h-3 w-3" />
                 {post.readingMinutes} min read
               </span>
             </div>

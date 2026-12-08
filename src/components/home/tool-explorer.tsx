@@ -29,7 +29,7 @@ export function ToolExplorer() {
           focused ? "border-primary/60 ring-2 ring-primary/15" : "border-border"
         )}
       >
-        <TerminalSquare className="h-4 w-4 shrink-0 text-primary" />
+        <TerminalSquare aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
         <span className="hidden font-mono text-sm text-primary sm:inline">orveta&nbsp;~$</span>
         <input
           value={query}
@@ -81,7 +81,7 @@ export function ToolExplorer() {
             className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             View all
-            <ChevronRight className="h-3.5 w-3.5" />
+            <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
           </a>
         </div>
 

@@ -11,7 +11,7 @@ export function Hero() {
       <div className="container relative py-20 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-            <Sparkles className="h-3 w-3 text-spark" />
+            <Sparkles aria-hidden="true" className="h-3 w-3 text-spark" />
             Free to use &mdash; {tools.length} tools live
           </span>
 

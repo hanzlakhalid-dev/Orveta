@@ -81,7 +81,7 @@ export function TextDiffCheckerTool() {
           </TabsList>
         </Tabs>
         <Button variant="ghost" onClick={loadSample} className="text-muted-foreground">
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw aria-hidden="true" className="h-4 w-4" />
           Load sample
         </Button>
       </div>
@@ -89,16 +89,16 @@ export function TextDiffCheckerTool() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <Diff className="h-4 w-4 text-primary" />
+            <Diff aria-hidden="true" className="h-4 w-4 text-primary" />
             Diff
           </CardTitle>
           <div className="flex gap-2">
             <Badge variant="success" className="flex items-center gap-1">
-              <Plus className="h-3 w-3" />
+              <Plus aria-hidden="true" className="h-3 w-3" />
               {result.added}
             </Badge>
             <Badge variant="outline" className="flex items-center gap-1 border-destructive/40 text-destructive">
-              <Minus className="h-3 w-3" />
+              <Minus aria-hidden="true" className="h-3 w-3" />
               {result.removed}
             </Badge>
           </div>

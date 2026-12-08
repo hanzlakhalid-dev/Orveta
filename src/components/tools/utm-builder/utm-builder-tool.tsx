@@ -172,7 +172,7 @@ export function UtmBuilderTool() {
             onClick={() => setInput(defaultUtmInput)}
             className="text-muted-foreground"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset form
           </Button>
         </CardContent>
@@ -186,7 +186,7 @@ export function UtmBuilderTool() {
           </CardHeader>
           <CardContent>
             <div className="flex items-start gap-2 rounded-lg border border-border bg-secondary/40 p-4">
-              <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              <Link2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <p className="break-all font-mono text-sm text-foreground">
                 {generatedUrl || "Add a website URL to generate your link"}
               </p>
@@ -198,7 +198,7 @@ export function UtmBuilderTool() {
                 disabled={!generatedUrl}
               />
               <Button variant="outline" onClick={handleSave} disabled={!generatedUrl}>
-                <Bookmark className="h-4 w-4" />
+                <Bookmark aria-hidden="true" className="h-4 w-4" />
                 Save campaign
               </Button>
             </div>
@@ -233,7 +233,7 @@ export function UtmBuilderTool() {
                           onClick={() => copySaved(campaign.url)}
                           aria-label="Copy link"
                         >
-                          <Link2 className="h-4 w-4" />
+                          <Link2 aria-hidden="true" className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -241,7 +241,7 @@ export function UtmBuilderTool() {
                           onClick={() => removeSaved(campaign.id)}
                           aria-label="Delete campaign"
                         >
-                          <Trash2 className="h-4 w-4 text-muted-foreground" />
+                          <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                         </Button>
                       </div>
                     </div>

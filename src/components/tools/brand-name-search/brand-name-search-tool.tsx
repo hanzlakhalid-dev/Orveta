@@ -112,7 +112,7 @@ export function BrandNameSearchTool() {
       )}
 
       <div className="flex items-start gap-2.5 rounded-lg border border-border bg-secondary/40 p-3.5">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
         <p className="text-xs leading-relaxed text-muted-foreground">
           These use the widely-recognized "*" wildcard convention, but exact search syntax varies
           by database. USPTO retired its old TESS system in 2023 in favor of a newer, regex-based

@@ -79,7 +79,7 @@ export function QualityScoreEstimatorTool() {
       <div className="space-y-6">
         <Card>
           <CardHeader className="flex flex-row items-center gap-2">
-            <Gauge className="h-4 w-4 text-primary" />
+            <Gauge aria-hidden="true" className="h-4 w-4 text-primary" />
             <CardTitle>Estimated Quality Score</CardTitle>
           </CardHeader>
           <CardContent>
@@ -128,7 +128,7 @@ export function QualityScoreEstimatorTool() {
         )}
 
         <div className="flex items-start gap-2.5 rounded-lg border border-border bg-secondary/40 p-3.5">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+          <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
           <p className="text-xs leading-relaxed text-muted-foreground">
             Google doesn't publish its exact Quality Score formula or component weights, and
             Google says Quality Score is a diagnostic tool, not an input in the ad auction. This

@@ -36,7 +36,7 @@ export function SqlFormatterTool() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setInput(sampleSql)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button variant="ghost" onClick={() => setInput("")} className="text-muted-foreground">
@@ -49,7 +49,7 @@ export function SqlFormatterTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <DatabaseZap className="h-4 w-4 text-primary" />
+            <DatabaseZap aria-hidden="true" className="h-4 w-4 text-primary" />
             Formatted
           </CardTitle>
           <CardDescription>Keywords uppercased, clauses and lists broken onto their own lines.</CardDescription>

@@ -59,7 +59,7 @@ export function DebtPayoffTool() {
               <CardDescription>Balances, interest rates, and minimums.</CardDescription>
             </div>
             <Button variant="outline" size="sm" onClick={() => setDebts((prev) => [...prev, newDebt(prev.length + 1)])}>
-              <Plus className="h-4 w-4" />
+              <Plus aria-hidden="true" className="h-4 w-4" />
               Add
             </Button>
           </CardHeader>
@@ -79,7 +79,7 @@ export function DebtPayoffTool() {
                     disabled={debts.length === 1}
                     aria-label="Remove debt"
                   >
-                    <Trash2 className="h-4 w-4 text-muted-foreground" />
+                    <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -137,7 +137,7 @@ export function DebtPayoffTool() {
               }}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset
             </Button>
           </CardContent>
@@ -156,13 +156,13 @@ export function DebtPayoffTool() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <StrategyCard
-            icon={<Snowflake className="h-4 w-4 text-sky-500" />}
+            icon={<Snowflake aria-hidden="true" className="h-4 w-4 text-sky-500" />}
             title="Snowball"
             subtitle="Smallest balance first"
             result={snowball}
           />
           <StrategyCard
-            icon={<Mountain className="h-4 w-4 text-emerald-500" />}
+            icon={<Mountain aria-hidden="true" className="h-4 w-4 text-emerald-500" />}
             title="Avalanche"
             subtitle="Highest interest rate first"
             result={avalanche}

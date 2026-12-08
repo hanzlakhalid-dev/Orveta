@@ -127,7 +127,7 @@ export function LeaseCalculatorTool() {
               onClick={() => setInput(defaultLeaseInput)}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset form
             </Button>
           </CardContent>
@@ -152,7 +152,7 @@ export function LeaseCalculatorTool() {
 
         <Card>
           <CardHeader className="flex flex-row items-center gap-2">
-            <Building2 className="h-4 w-4 text-primary" />
+            <Building2 aria-hidden="true" className="h-4 w-4 text-primary" />
             <div>
               <CardTitle>Rent roll</CardTitle>
               <CardDescription>Full lease term with escalation applied.</CardDescription>
@@ -160,14 +160,14 @@ export function LeaseCalculatorTool() {
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] border-collapse text-sm">
+              <table aria-label="Rent roll" className="w-full min-w-[520px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <th className="pb-3 pr-4">Year</th>
-                    <th className="pb-3 pr-4">Base $/sqft</th>
-                    <th className="pb-3 pr-4">NNN $/sqft</th>
-                    <th className="pb-3 pr-4">Monthly</th>
-                    <th className="pb-3">Annual</th>
+                    <th scope="col" className="pb-3 pr-4">Year</th>
+                    <th scope="col" className="pb-3 pr-4">Base $/sqft</th>
+                    <th scope="col" className="pb-3 pr-4">NNN $/sqft</th>
+                    <th scope="col" className="pb-3 pr-4">Monthly</th>
+                    <th scope="col" className="pb-3">Annual</th>
                   </tr>
                 </thead>
                 <tbody>

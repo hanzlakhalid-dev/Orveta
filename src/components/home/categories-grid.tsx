@@ -46,7 +46,7 @@ export function CategoriesGrid() {
             className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             See every tool
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -61,7 +61,7 @@ export function CategoriesGrid() {
                 className="group flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <div>
                   <div className="flex items-center gap-2">

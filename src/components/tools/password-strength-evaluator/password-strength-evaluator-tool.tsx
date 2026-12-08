@@ -57,7 +57,7 @@ export function PasswordStrengthEvaluatorTool() {
         <CardHeader>
           <CardTitle>Check a password</CardTitle>
           <CardDescription className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-success" />
+            <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-success" />
             Runs in your browser — the tool doesn't send your password anywhere. Still, avoid testing a password you actually use.
           </CardDescription>
         </CardHeader>
@@ -81,7 +81,7 @@ export function PasswordStrengthEvaluatorTool() {
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 aria-label={visible ? "Hide password" : "Show password"}
               >
-                {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {visible ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
               </button>
             </div>
           </div>
@@ -113,9 +113,9 @@ export function PasswordStrengthEvaluatorTool() {
               return (
                 <div key={key} className="flex items-center gap-1.5 text-sm">
                   {met ? (
-                    <Check className="h-3.5 w-3.5 shrink-0 text-success" />
+                    <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-success" />
                   ) : (
-                    <X className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   )}
                   <span className={met ? "text-foreground" : "text-muted-foreground"}>{label}</span>
                 </div>
@@ -139,7 +139,7 @@ export function PasswordStrengthEvaluatorTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
             Need a strong password instead?
           </CardTitle>
           <CardDescription>Generates a random 16-character password using your browser's secure random number generator.</CardDescription>

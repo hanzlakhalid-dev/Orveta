@@ -58,7 +58,7 @@ export function JsonTreeNode({
         onClick={() => setExpanded((e) => !e)}
         className="flex items-center gap-1 py-0.5 font-mono text-sm hover:bg-accent/50 rounded"
       >
-        <ChevronRight className={cn("h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform", expanded && "rotate-90")} />
+        <ChevronRight aria-hidden="true" className={cn("h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform", expanded && "rotate-90")} />
         {label !== null && <span className="text-foreground">{label}:</span>}
         <span className="text-muted-foreground">
           {isArray ? `Array(${entries.length})` : `Object(${entries.length})`}

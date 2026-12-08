@@ -65,7 +65,7 @@ export function UrlStripperTool() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={loadSample} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button variant="ghost" onClick={clearAll} className="text-muted-foreground">
@@ -114,7 +114,7 @@ export function UrlStripperTool() {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
               Clean link
             </CardTitle>
             <CardDescription>Sharable without the tracking baggage.</CardDescription>

@@ -45,7 +45,7 @@ export function ArticleOrderedList({ items }: { items: React.ReactNode[] }) {
 export function Callout({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={cn("mt-6 flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4", className)}>
-      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+      <Lightbulb aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
       <div className="text-sm leading-relaxed text-foreground">{children}</div>
     </div>
   );
@@ -58,7 +58,7 @@ export function ArticleTable({ headers, rows }: { headers: string[]; rows: strin
         <thead>
           <tr className="border-b border-border bg-secondary/40 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {headers.map((h) => (
-              <th key={h} className="px-4 py-3">
+              <th scope="col" key={h} className="px-4 py-3">
                 {h}
               </th>
             ))}

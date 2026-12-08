@@ -66,7 +66,7 @@ export function YamlJsonConverterTool() {
             />
             <div className="flex flex-wrap gap-3">
               <Button variant="ghost" onClick={loadSample} className="text-muted-foreground">
-                <RotateCcw className="h-4 w-4" />
+                <RotateCcw aria-hidden="true" className="h-4 w-4" />
                 Load sample
               </Button>
               <Button variant="ghost" onClick={() => setInputValue("")} className="text-muted-foreground">
@@ -79,7 +79,7 @@ export function YamlJsonConverterTool() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <RefreshCw className="h-4 w-4 text-primary" />
+              <RefreshCw aria-hidden="true" className="h-4 w-4 text-primary" />
               {outputLabel}
             </CardTitle>
             <CardDescription>Updates instantly as you type.</CardDescription>
@@ -87,7 +87,7 @@ export function YamlJsonConverterTool() {
           <CardContent>
             {!result.success ? (
               <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                <XCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                 <div>
                   <p className="text-sm font-medium text-destructive">Couldn&apos;t parse that {inputLabel}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{result.error}</p>

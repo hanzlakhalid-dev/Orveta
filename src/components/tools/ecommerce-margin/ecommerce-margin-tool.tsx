@@ -161,7 +161,7 @@ export function EcommerceMarginTool() {
               onClick={() => setInput(defaultMarginInput)}
               className="text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Reset form
             </Button>
           </CardContent>
@@ -177,7 +177,7 @@ export function EcommerceMarginTool() {
           <CardContent>
             {isUnderwater ? (
               <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
                 <p className="text-sm leading-relaxed text-foreground">
                   Your costs already exceed your sales price before spending a cent on ads. Raise
                   your price or cut costs before running paid traffic to this product.
@@ -200,7 +200,7 @@ export function EcommerceMarginTool() {
 
         <Card>
           <CardHeader className="flex flex-row items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-primary" />
+            <TrendingUp aria-hidden="true" className="h-4 w-4 text-primary" />
             <div>
               <CardTitle>Profit margin matrix</CardTitle>
               <CardDescription>Max ad spend and required ROAS at each margin target.</CardDescription>
@@ -208,12 +208,12 @@ export function EcommerceMarginTool() {
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[420px] border-collapse text-sm">
+              <table aria-label="Profit margin matrix" className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <th className="pb-3 pr-4">Margin target</th>
-                    <th className="pb-3 pr-4">Max ad spend (CPA)</th>
-                    <th className="pb-3">Required ROAS</th>
+                    <th scope="col" className="pb-3 pr-4">Margin target</th>
+                    <th scope="col" className="pb-3 pr-4">Max ad spend (CPA)</th>
+                    <th scope="col" className="pb-3">Required ROAS</th>
                   </tr>
                 </thead>
                 <tbody>

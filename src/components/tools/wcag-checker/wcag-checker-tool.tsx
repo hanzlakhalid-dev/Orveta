@@ -54,7 +54,7 @@ export function WcagCheckerTool() {
           </div>
 
           <Button variant="ghost" size="sm" onClick={swapColors} className="text-muted-foreground">
-            <ArrowLeftRight className="h-3.5 w-3.5" />
+            <ArrowLeftRight aria-hidden="true" className="h-3.5 w-3.5" />
             Swap colors
           </Button>
 
@@ -200,9 +200,9 @@ function ResultBadge({ label, threshold, passes }: { label: string; threshold: n
     >
       <div className="flex items-center gap-1.5">
         {passes ? (
-          <CheckCircle2 className="h-4 w-4 text-success" />
+          <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" />
         ) : (
-          <XCircle className="h-4 w-4 text-destructive" />
+          <XCircle aria-hidden="true" className="h-4 w-4 text-destructive" />
         )}
         <span className="text-sm font-semibold text-foreground">{label}</span>
       </div>

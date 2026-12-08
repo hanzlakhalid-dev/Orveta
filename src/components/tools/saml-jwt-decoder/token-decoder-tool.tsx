@@ -49,7 +49,7 @@ export function TokenDecoderTool() {
           />
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setInput(sampleJwt)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample JWT
             </Button>
             <Button variant="ghost" onClick={() => setInput("")} className="text-muted-foreground">
@@ -62,7 +62,7 @@ export function TokenDecoderTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-primary" />
+            <KeyRound aria-hidden="true" className="h-4 w-4 text-primary" />
             Decoded
           </CardTitle>
         </CardHeader>

@@ -156,14 +156,14 @@ export function RegexLogExtractorTool() {
               </Label>
             </div>
             <Button variant="ghost" onClick={loadSample} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
           </div>
 
           {!result.success && (
             <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
-              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+              <XCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <p className="text-sm text-destructive">{result.error}</p>
             </div>
           )}
@@ -174,7 +174,7 @@ export function RegexLogExtractorTool() {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Regex className="h-4 w-4 text-primary" />
+              <Regex aria-hidden="true" className="h-4 w-4 text-primary" />
               Extracted table
             </CardTitle>
             <CardDescription>Every line the pattern matched, split into columns.</CardDescription>
@@ -198,11 +198,11 @@ export function RegexLogExtractorTool() {
           ) : (
             <>
               <div className="max-h-[360px] overflow-auto rounded-lg border border-border">
-                <table className="w-full border-collapse text-left text-xs">
+                <table aria-label="Extracted rows" className="w-full border-collapse text-left text-xs">
                   <thead className="sticky top-0 bg-secondary/60 backdrop-blur">
                     <tr>
                       {result.columns.map((col) => (
-                        <th key={col} className="whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-foreground">
+                        <th scope="col" key={col} className="whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-foreground">
                           {col}
                         </th>
                       ))}

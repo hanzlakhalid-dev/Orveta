@@ -18,7 +18,7 @@ export function CtaBanner() {
           <Button asChild size="lg" className="mt-7 bg-background text-foreground hover:bg-background/90">
             <Link href="/tools">
               Explore all tools
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </Button>
         </div>

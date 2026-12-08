@@ -87,7 +87,7 @@ export function SvgToDataUriTool() {
               isDragging ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"
             )}
           >
-            <UploadCloud className="h-6 w-6 text-muted-foreground" />
+            <UploadCloud aria-hidden="true" className="h-6 w-6 text-muted-foreground" />
             <p className="text-sm text-foreground">Drag & drop an .svg file, or click to browse</p>
             <input
               ref={fileInputRef}
@@ -124,7 +124,7 @@ export function SvgToDataUriTool() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setSvgSource(sampleSvg)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button variant="ghost" onClick={() => setSvgSource("")} className="text-muted-foreground">

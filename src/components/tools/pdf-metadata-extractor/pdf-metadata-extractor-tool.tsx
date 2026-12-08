@@ -86,7 +86,7 @@ export function PdfMetadataExtractorTool() {
               isDragging ? "border-primary bg-primary/5" : "border-border bg-secondary/20 hover:bg-secondary/30"
             )}
           >
-            <UploadCloud className="h-7 w-7 text-muted-foreground" />
+            <UploadCloud aria-hidden="true" className="h-7 w-7 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">Drag a PDF file here, or click to browse</p>
             {fileName && <p className="mt-1 truncate text-xs font-medium text-foreground">{fileName}</p>}
             <input
@@ -106,7 +106,7 @@ export function PdfMetadataExtractorTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileDigit className="h-4 w-4 text-primary" />
+            <FileDigit aria-hidden="true" className="h-4 w-4 text-primary" />
             Metadata
           </CardTitle>
           <CardDescription>Page count, dimensions, and color space.</CardDescription>
@@ -118,7 +118,7 @@ export function PdfMetadataExtractorTool() {
             </p>
           ) : !result.valid ? (
             <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <p className="text-sm text-destructive">{result.error}</p>
             </div>
           ) : (
@@ -138,7 +138,7 @@ export function PdfMetadataExtractorTool() {
 
               {result.mayBeIncomplete && (
                 <div className="flex items-start gap-2.5 rounded-lg border border-spark/30 bg-spark/5 p-3">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
+                  <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-spark" />
                   <p className="text-xs leading-relaxed text-spark">
                     {arePagesReadable(result)
                       ? "This PDF uses compressed object streams, so some page details may not be visible to this in-browser scan — the numbers above may be incomplete for this specific file."

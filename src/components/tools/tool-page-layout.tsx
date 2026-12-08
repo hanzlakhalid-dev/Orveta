@@ -70,22 +70,22 @@ export function ToolPageLayout({ tool, children }: { tool: Tool; children: React
       {/* Header */}
       <div className="border-b border-border bg-secondary/30">
         <div className="container py-10">
-          <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-foreground">
               Home
             </Link>
-            <ChevronRight className="h-3 w-3" />
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
             <Link href="/tools" className="hover:text-foreground">
               Tools
             </Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground">{tool.name}</span>
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
+            <span aria-current="page" className="text-foreground">{tool.name}</span>
           </nav>
 
           <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Icon className="h-6 w-6" />
+                <Icon aria-hidden="true" className="h-6 w-6" />
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -104,6 +104,7 @@ export function ToolPageLayout({ tool, children }: { tool: Tool; children: React
 
       {/* Tool body */}
       <div className="container py-10">
+        <h2 className="sr-only">Use {tool.name}</h2>
         {children}
         <ToolDisclaimer slug={tool.slug} />
       </div>

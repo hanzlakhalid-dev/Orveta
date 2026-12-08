@@ -78,7 +78,7 @@ export function CspGeneratorTool() {
         ))}
 
         <Button variant="ghost" onClick={() => setConfig(defaultCspConfig())} className="text-muted-foreground">
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw aria-hidden="true" className="h-4 w-4" />
           Reset to defaults
         </Button>
       </div>
@@ -112,7 +112,7 @@ export function CspGeneratorTool() {
           <Card className="border-destructive/30 bg-destructive/5">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm text-destructive">
-                <AlertTriangle className="h-4 w-4" />
+                <AlertTriangle aria-hidden="true" className="h-4 w-4" />
                 Warnings
               </CardTitle>
             </CardHeader>

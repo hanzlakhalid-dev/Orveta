@@ -114,7 +114,7 @@ export function DowntimeCostTool() {
           </div>
 
           <Button variant="ghost" onClick={() => setInput(defaultDowntimeInput)} className="text-muted-foreground">
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset form
           </Button>
         </CardContent>
@@ -122,7 +122,7 @@ export function DowntimeCostTool() {
 
       <Card className="h-fit lg:sticky lg:top-24">
         <CardHeader className="flex flex-row items-center gap-2">
-          <ServerCrash className="h-4 w-4 text-destructive" />
+          <ServerCrash aria-hidden="true" className="h-4 w-4 text-destructive" />
           <div>
             <CardTitle>Estimated damage</CardTitle>
             <CardDescription>{formatNumber(input.outageMinutes)} minutes of downtime</CardDescription>

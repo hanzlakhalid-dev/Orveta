@@ -34,12 +34,12 @@ export function JsonFormatterTool() {
           </div>
           {result.success ? (
             <Badge variant="success" className="gap-1">
-              <CheckCircle2 className="h-3 w-3" />
+              <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
               Valid
             </Badge>
           ) : (
             <Badge variant="outline" className="gap-1 border-destructive/40 text-destructive">
-              <XCircle className="h-3 w-3" />
+              <XCircle aria-hidden="true" className="h-3 w-3" />
               Invalid
             </Badge>
           )}
@@ -66,7 +66,7 @@ export function JsonFormatterTool() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setInput(sampleJson)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button variant="ghost" onClick={() => setInput("")} className="text-muted-foreground">
@@ -79,7 +79,7 @@ export function JsonFormatterTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileJson className="h-4 w-4 text-primary" />
+            <FileJson aria-hidden="true" className="h-4 w-4 text-primary" />
             Formatted tree
           </CardTitle>
           <CardDescription>Click any row to expand or collapse it.</CardDescription>

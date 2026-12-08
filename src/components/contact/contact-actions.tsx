@@ -63,16 +63,16 @@ export function ContactActions({ email }: { email: string }) {
       <div className="flex flex-wrap justify-center gap-3">
         <Button asChild size="lg">
           <a href={`mailto:${email}`} onClick={handleMailClick}>
-            <Mail /> Open email app
+            <Mail aria-hidden="true" /> Open email app
           </a>
         </Button>
         <Button asChild size="lg" variant="outline">
           <a href={gmailUrl} target="_blank" rel="noopener noreferrer">
-            <ExternalLink /> Write in Gmail
+            <ExternalLink aria-hidden="true" /> Write in Gmail
           </a>
         </Button>
         <Button size="lg" variant="outline" onClick={copyEmail}>
-          {copied ? <Check /> : <Copy />} {copied ? "Copied" : "Copy address"}
+          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />} {copied ? "Copied" : "Copy address"}
         </Button>
       </div>
 

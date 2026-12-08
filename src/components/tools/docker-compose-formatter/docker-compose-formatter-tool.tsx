@@ -48,7 +48,7 @@ export function DockerComposeFormatterTool() {
           />
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setInput(sampleCompose)} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button variant="ghost" onClick={() => setInput("")} className="text-muted-foreground">
@@ -62,7 +62,7 @@ export function DockerComposeFormatterTool() {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Container className="h-4 w-4 text-primary" />
+              <Container aria-hidden="true" className="h-4 w-4 text-primary" />
               Inspection
             </CardTitle>
             <CardDescription>Structure, deprecated syntax, and indentation checks.</CardDescription>
@@ -96,7 +96,7 @@ export function DockerComposeFormatterTool() {
               <div className="space-y-2">
                 {result.issues.length === 0 ? (
                   <div className="flex items-center gap-2.5 rounded-lg border border-success/30 bg-success/5 p-4 text-sm text-success">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
                     No issues found — this file looks clean.
                   </div>
                 ) : (
@@ -107,7 +107,7 @@ export function DockerComposeFormatterTool() {
                         key={idx}
                         className={cn("flex items-start gap-2.5 rounded-lg border p-3 text-sm", SEVERITY_STYLES[issue.severity])}
                       >
-                        <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                        <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                         <p className="leading-relaxed">{issue.message}</p>
                       </div>
                     );

@@ -41,7 +41,7 @@ export function ValueProps() {
               className="rounded-xl border border-border bg-card p-6 shadow-sm"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <prop.icon className="h-5 w-5" />
+                <prop.icon aria-hidden="true" className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-base font-semibold text-foreground">
                 {prop.title}

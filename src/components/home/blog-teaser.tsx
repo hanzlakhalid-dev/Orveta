@@ -28,7 +28,7 @@ export function BlogTeaser() {
             className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             Read all guides
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
           </Link>
         </div>
 

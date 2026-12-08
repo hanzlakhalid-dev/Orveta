@@ -104,17 +104,17 @@ export function MeetingCostTickerTool() {
             <div className="mt-8 flex items-center gap-3">
               {!isRunning ? (
                 <Button size="lg" onClick={handleStart} className="min-w-32">
-                  <Play className="h-4 w-4" />
+                  <Play aria-hidden="true" className="h-4 w-4" />
                   {baseElapsedMs > 0 ? "Resume" : "Start meeting"}
                 </Button>
               ) : (
                 <Button size="lg" variant="secondary" onClick={handlePause} className="min-w-32">
-                  <Pause className="h-4 w-4" />
+                  <Pause aria-hidden="true" className="h-4 w-4" />
                   Pause
                 </Button>
               )}
               <Button size="lg" variant="ghost" onClick={handleReset} className="text-background/70 hover:bg-background/10 hover:text-background">
-                <RotateCcw className="h-4 w-4" />
+                <RotateCcw aria-hidden="true" className="h-4 w-4" />
                 Reset
               </Button>
             </div>
@@ -142,7 +142,7 @@ export function MeetingCostTickerTool() {
           <CardContent className="space-y-5">
             <div className="space-y-1.5">
               <Label htmlFor="mc-attendees" className="flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-muted-foreground" />
+                <Users aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
                 Number of attendees
               </Label>
               <Input
@@ -156,7 +156,7 @@ export function MeetingCostTickerTool() {
 
             <div className="space-y-1.5">
               <Label htmlFor="mc-wage" className="flex items-center gap-1.5">
-                <Wallet className="h-3.5 w-3.5 text-muted-foreground" />
+                <Wallet aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
                 Average hourly wage ({symbol})
               </Label>
               <Input

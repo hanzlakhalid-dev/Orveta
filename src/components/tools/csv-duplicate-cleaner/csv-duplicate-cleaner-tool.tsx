@@ -89,7 +89,7 @@ export function CsvDuplicateCleanerTool() {
               isDragging ? "border-primary bg-primary/5" : "border-border bg-secondary/20 hover:bg-secondary/30"
             )}
           >
-            <UploadCloud className="h-6 w-6 text-muted-foreground" />
+            <UploadCloud aria-hidden="true" className="h-6 w-6 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">Drag a CSV file here, or click to browse</p>
             <input
               ref={fileInputRef}
@@ -117,7 +117,7 @@ export function CsvDuplicateCleanerTool() {
 
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={loadSample} className="text-muted-foreground">
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load sample
             </Button>
             <Button
@@ -192,7 +192,7 @@ export function CsvDuplicateCleanerTool() {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <FileSpreadsheet className="h-4 w-4 text-primary" />
+              <FileSpreadsheet aria-hidden="true" className="h-4 w-4 text-primary" />
               Cleaned result
             </CardTitle>
             <CardDescription>Duplicates removed, first occurrence of each kept.</CardDescription>
@@ -211,11 +211,11 @@ export function CsvDuplicateCleanerTool() {
           ) : (
             <>
               <div className="max-h-[360px] overflow-auto rounded-lg border border-border">
-                <table className="w-full border-collapse text-left text-xs">
+                <table aria-label="Preview of the cleaned CSV" className="w-full border-collapse text-left text-xs">
                   <thead className="sticky top-0 bg-secondary/60 backdrop-blur">
                     <tr>
                       {parsed.headers.map((h) => (
-                        <th key={h} className="whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-foreground">
+                        <th scope="col" key={h} className="whitespace-nowrap border-b border-border px-3 py-2 font-semibold text-foreground">
                           {h}
                         </th>
                       ))}
@@ -242,7 +242,7 @@ export function CsvDuplicateCleanerTool() {
 
               <div className="flex flex-wrap gap-3">
                 <Button onClick={downloadCleaned}>
-                  <Download className="h-4 w-4" />
+                  <Download aria-hidden="true" className="h-4 w-4" />
                   Download cleaned CSV
                 </Button>
                 <CopyButton getText={() => cleanedCsv} label="Copy as CSV" successMessage="CSV copied" variant="outline" />

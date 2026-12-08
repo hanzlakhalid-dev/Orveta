@@ -90,7 +90,7 @@ export function AspectRatioCalculatorTool() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Ratio className="h-4 w-4 text-primary" />
+            <Ratio aria-hidden="true" className="h-4 w-4 text-primary" />
             Ratio & CSS
           </CardTitle>
           <CardDescription>Modern aspect-ratio and the legacy padding-top fallback.</CardDescription>

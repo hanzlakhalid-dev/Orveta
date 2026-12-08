@@ -25,7 +25,7 @@ export function BlogPostCard({ post, className }: { post: BlogPost; className?: 
       <div>
         <div className="flex items-center justify-between">
           <Badge variant="outline">{post.category}</Badge>
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
         </div>
         <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-foreground">
           {post.title}
@@ -35,7 +35,7 @@ export function BlogPostCard({ post, className }: { post: BlogPost; className?: 
       <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
         <span>{formatDate(post.publishedDate)}</span>
         <span className="flex items-center gap-1">
-          <Clock className="h-3 w-3" />
+          <Clock aria-hidden="true" className="h-3 w-3" />
           {post.readingMinutes} min read
         </span>
       </div>

@@ -17,7 +17,7 @@ export default function ContactPage() {
     <div className="container py-14">
       <div className="mx-auto max-w-xl text-center">
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <Mail className="h-5 w-5" />
+          <Mail aria-hidden="true" className="h-5 w-5" />
         </span>
         <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Get in touch
