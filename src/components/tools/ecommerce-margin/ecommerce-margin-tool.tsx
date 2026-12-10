@@ -162,7 +162,7 @@ export function EcommerceMarginTool() {
               className="text-muted-foreground"
             >
               <RotateCcw aria-hidden="true" className="h-4 w-4" />
-              Reset form
+              Reset
             </Button>
           </CardContent>
         </Card>

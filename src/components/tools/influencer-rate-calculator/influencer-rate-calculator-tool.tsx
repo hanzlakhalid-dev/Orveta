@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Info, Gift } from "lucide-react";
+import { Info, Gift, RotateCcw } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -144,6 +145,10 @@ export function InfluencerRateCalculatorTool() {
               />
             </div>
           </div>
+          <Button variant="ghost" onClick={() => setInput(defaultRateInput)} className="text-muted-foreground">
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
+            Reset
+          </Button>
         </CardContent>
       </Card>
 

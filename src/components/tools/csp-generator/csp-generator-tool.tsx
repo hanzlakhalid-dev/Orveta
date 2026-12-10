@@ -79,7 +79,7 @@ export function CspGeneratorTool() {
 
         <Button variant="ghost" onClick={() => setConfig(defaultCspConfig())} className="text-muted-foreground">
           <RotateCcw aria-hidden="true" className="h-4 w-4" />
-          Reset to defaults
+          Reset
         </Button>
       </div>
 

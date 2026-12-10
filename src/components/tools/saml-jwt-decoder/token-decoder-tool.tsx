@@ -50,7 +50,7 @@ export function TokenDecoderTool() {
           <div className="flex flex-wrap gap-3">
             <Button variant="ghost" onClick={() => setInput(sampleJwt)} className="text-muted-foreground">
               <RotateCcw aria-hidden="true" className="h-4 w-4" />
-              Load sample JWT
+              Load sample
             </Button>
             <Button variant="ghost" onClick={() => setInput("")} className="text-muted-foreground">
               Clear

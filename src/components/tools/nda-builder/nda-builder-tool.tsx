@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Download, ShieldAlert } from "lucide-react";
+import { Download, RotateCcw, ShieldAlert } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -106,6 +106,10 @@ export function NdaBuilderTool() {
               onChange={(e) => update("purpose", e.target.value)}
             />
           </div>
+          <Button variant="ghost" onClick={() => setInput(defaultNdaInput)} className="text-muted-foreground">
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
+            Reset
+          </Button>
         </CardContent>
       </Card>
 
