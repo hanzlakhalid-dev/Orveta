@@ -2223,7 +2223,7 @@ export const tools: Tool[] = [
     tagline: "The right OBS bitrate for your resolution, frame rate, and upload speed.",
     description:
       "Pick your streaming platform, target resolution, and frame rate, and get a recommended video and audio bitrate along with keyframe interval, rate control, and profile settings for OBS — checked against your actual tested upload speed.",
-    category: "marketing",
+    category: "utility",
     icon: Radio,
     isNew: true,
     keywords: [
