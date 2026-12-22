@@ -30,7 +30,7 @@ export function CategoriesGrid() {
   const categories = activeCategories;
 
   return (
-    <section className="border-b border-border">
+    <section id="categories" className="scroll-mt-16 border-b border-border">
       <div className="container py-20">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>

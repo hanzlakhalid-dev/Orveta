@@ -19,7 +19,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       </span>
       <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-foreground">Something went wrong.</h1>
       <p className="mt-2 max-w-md text-muted-foreground">
-        This page ran into an unexpected problem. Anything you typed stays in your browser and was not sent anywhere. Try
+        This page ran into an unexpected problem. Try
         again, or go back to the list of tools.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">

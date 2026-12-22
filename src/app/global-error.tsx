@@ -21,7 +21,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         <div style={{ maxWidth: 420 }}>
           <h1 style={{ fontSize: 28, margin: "0 0 12px" }}>Something went wrong.</h1>
           <p style={{ margin: "0 0 20px", lineHeight: 1.5 }}>
-            The page could not be shown. Anything you typed stayed in your browser. Please try again.
+            The page could not be shown. Please try again.
           </p>
           <button
             onClick={reset}

@@ -71,7 +71,7 @@ export function ToolExplorer() {
         ))}
       </div>
 
-      <div id="categories" className="mt-10 scroll-mt-24">
+      <div className="mt-10">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             {query || category !== "all" ? `${results.length} tool${results.length === 1 ? "" : "s"} found` : `Available now — ${tools.length} tools`}
