@@ -1,11 +1,27 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/logo";
-import { activeCategories, tools } from "@/lib/tools-registry";
+import { activeCategories, getToolBySlug } from "@/lib/tools-registry";
 import { categoryLabels } from "@/types/tool";
 import { siteConfig } from "@/lib/site-config";
 
+/** A short list of the most-used tools. Every tool is still reachable from All tools, the categories and search. */
+const popularToolSlugs = [
+  "invoice-builder",
+  "rate-calculator",
+  "debt-payoff-planner",
+  "tax-deduction-estimator",
+  "cap-table-simulator",
+  "json-formatter",
+  "password-strength-evaluator",
+  "serp-simulator",
+];
+
 export function Footer() {
+  const popularTools = popularToolSlugs.flatMap((slug) => {
+    const tool = getToolBySlug(slug);
+    return tool ? [tool] : [];
+  });
   const categories = activeCategories.map((key) => [key, categoryLabels[key]] as const);
 
   return (
@@ -42,9 +58,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold text-foreground">Tools</h3>
+            <h3 className="font-display text-sm font-semibold text-foreground">Popular tools</h3>
             <ul className="mt-4 space-y-2.5">
-              {tools.map((tool) => (
+              {popularTools.map((tool) => (
                 <li key={tool.slug}>
                   <Link
                     href={`/tools/${tool.slug}`}
