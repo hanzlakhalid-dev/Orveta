@@ -4,3 +4,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Cloudflare Pages: these build files have a unique hash in their name, so they can be kept by visitors' browsers for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
