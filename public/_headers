@@ -8,3 +8,14 @@ https://:version.:project.pages.dev/*
 # Cloudflare Pages: these build files have a unique hash in their name, so they can be kept by visitors' browsers for a year.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Basic browser security settings for every page.
+# X-Content-Type-Options: browsers must not guess file types.
+# X-Frame-Options: other websites cannot show Orveta inside a frame (protects against click-tricking).
+# Referrer-Policy: other sites only learn which website a visitor came from, not the exact page.
+# Permissions-Policy: pages cannot use the camera, microphone or location (no Orveta tool needs them).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
