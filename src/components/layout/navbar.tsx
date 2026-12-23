@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, ArrowUpRight } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
@@ -36,6 +36,16 @@ function isCurrentPage(pathname: string, href: string): boolean {
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  // The open menu locks page scrolling, so a link that jumps to a section of a page
+  // (such as "Categories") only works once the menu has finished closing.
+  function openSectionLink(event: React.MouseEvent, href: string) {
+    event.preventDefault();
+    setMenuOpen(false);
+    window.setTimeout(() => router.push(href), 400);
+  }
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-4">
@@ -67,7 +77,7 @@ export function Navbar() {
             </Link>
           </Button>
 
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
                 <Menu aria-hidden="true" className="h-5 w-5" />
@@ -82,6 +92,7 @@ export function Navbar() {
                   <SheetClose asChild key={link.href}>
                     <Link
                       href={link.href}
+                      onClick={link.href.includes("#") ? (event) => openSectionLink(event, link.href) : undefined}
                       aria-current={isCurrentPage(pathname, link.href) ? "page" : undefined}
                       className={`rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-accent ${
                         isCurrentPage(pathname, link.href) ? "bg-accent" : ""
