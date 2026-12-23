@@ -1,172 +1,95 @@
 # Orveta
 
-Free, high-quality online business, productivity, developer, AI, finance, and utility tools —
-fast, beautiful, and SEO-friendly. Built with Next.js App Router, TypeScript, Tailwind CSS, and
-shadcn/ui-style components, designed to scale to 100+ tools with minimal added code per tool.
+Orveta (https://www.orveta.online) is a free website of small, browser-based tools for business,
+finance, development, marketing, security and everyday utility tasks. It has 50 tools, a short
+blog of guides, and About, Contact, Privacy, Terms and Disclaimer pages.
+
+Everything runs in the visitor's browser. There is no backend, no database and no accounts.
+Visitors' tool input is not sent to the site by the tools themselves. The Privacy Policy describes
+the third-party services the site does use (Microsoft Clarity analytics).
 
 ## Tech stack
 
-- **Next.js 14** (App Router, Server Components by default)
-- **TypeScript** (strict mode)
-- **Tailwind CSS** with a custom design token system (light + dark mode via CSS variables)
-- **shadcn/ui-style primitives** built on Radix UI (Button, Card, Select, Accordion, Sheet, Dialog, etc.)
-- **jsPDF + jspdf-autotable** for client-side PDF generation (Invoice/Receipt Builder)
-- **next-themes** for dark/light mode
-- **sonner** for toast notifications
-- **lucide-react** for icons
+- **Next.js 16** (App Router) with **React 18** and **TypeScript**
+- **Tailwind CSS 3** with design tokens in CSS variables (light and dark mode)
+- **Radix UI** primitives with shadcn/ui-style components
+- **jsPDF and jspdf-autotable** for PDFs made in the browser (Invoice Builder)
+- **next-themes**, **sonner** (notifications) and **lucide-react** (icons)
 
-Everything runs client-side where it matters — no backend, no database, no accounts. Tool state
-never leaves the browser.
+## Hosting
 
-## Getting started
+The site is hosted on **Cloudflare Workers** as plain static files.
 
-This project was built in an offline sandbox without network access, so dependencies have **not**
-been installed and the build has **not** been run yet. On your machine:
+- `next.config.mjs` builds a static export into the `out` folder when it runs on Cloudflare
+  (`WORKERS_CI`), or when you set `NEXT_OUTPUT=export`.
+- `wrangler.jsonc` serves the `out` folder.
+- `public/_headers` sets the caching rules, the security headers and the search-engine block for
+  the free `*.pages.dev` addresses.
+- The production branch is `main`. Pushing to it triggers a new deployment.
 
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run the dev server
-npm run dev
-
-# 3. Open http://localhost:3000
-```
-
-To type-check without a full build:
+## Working on the project
 
 ```bash
-npm run type-check
+npm install          # install packages
+npm run dev          # run locally at http://localhost:3000
+npm run type-check   # check the TypeScript code
+npm run build        # build the site
+NEXT_OUTPUT=export npm run build   # build the static files for Cloudflare into ./out
 ```
 
-To build for production:
-
-```bash
-npm run build
-npm run start
-```
-
-## Deploying to Vercel
-
-This project is Vercel-ready out of the box:
-
-1. Push this repository to GitHub (or GitLab/Bitbucket).
-2. Import the repo in the [Vercel dashboard](https://vercel.com/new).
-3. Vercel auto-detects Next.js — no config changes needed. Click **Deploy**.
-4. Once deployed, update `url` in `src/lib/site-config.ts` to your production domain so
-   sitemap.xml, robots.txt, and Open Graph tags resolve correctly.
+Known issue: `npm run lint` points to a command that no longer exists in Next.js 16 and does not
+work yet.
 
 ## Project structure
 
 ```
 src/
-  app/                        Routes (App Router)
-    layout.tsx                 Root layout: fonts, metadata, theme provider, navbar/footer shell
-    page.tsx                   Homepage
-    sitemap.ts                 Auto-generated sitemap.xml (reads the tools registry)
-    robots.ts                  Auto-generated robots.txt
-    not-found.tsx               Custom 404
-    tools/
-      page.tsx                  /tools — full searchable/filterable tool listing
-      ooo-generator/page.tsx     /tools/ooo-generator
-      invoice-builder/page.tsx   /tools/invoice-builder
-      rate-calculator/page.tsx   /tools/rate-calculator
-
+  app/                     Pages (App Router)
+    page.tsx                 Home page
+    tools/                   /tools listing and one folder per tool (tools/<slug>/page.tsx)
+    blog/                    /blog listing and one folder per article
+    about, contact, privacy, terms, disclaimer
+    sitemap.ts, robots.ts    Generated sitemap.xml and robots.txt
   components/
-    ui/                        Reusable shadcn-style primitives (Button, Card, Select, etc.)
-    layout/                    Navbar, Footer, Logo, theme provider/toggle, ⌘K command search
-    home/                      Homepage-only sections (hero, categories grid, CTA, value props)
-    tools/
-      tool-card.tsx             Card used in grids everywhere a tool is listed
-      tool-page-layout.tsx      Shared shell for every tool page (header, how-to, FAQ, related, JSON-LD)
-      copy-button.tsx           Reusable "Copy to clipboard" button with toast feedback
-      <tool-slug>/              Each tool's own interactive client component
-
+    layout/                  Navigation bar, footer, theme toggle, search
+    home/                    Home page sections
+    tools/                   Shared tool-page pieces, and one folder per tool with its interface
+    blog/                    Blog article layout
+    ui/                      Basic building blocks (buttons, cards, selects, ...)
   lib/
-    tools-registry.ts          Single source of truth for every tool's metadata (see below)
-    site-config.ts             Site name, description, URL, social links
-    utils.ts                   cn(), currency/number formatting, clipboard helper
-    generators/                Pure calculation/text-generation logic per tool, kept UI-free
-
-  types/
-    tool.ts                    Tool, ToolCategory, FaqItem types + category labels/colors
+    tools-registry.ts        The list of every tool: name, category, description, how-to steps, FAQs
+    tool-content.ts          Extra written content: method, worked example and limits
+    related-tools.ts         The three related tools shown on each tool page
+    blog-registry.ts         The list of blog articles and the tools each one links to
+    disclaimers.ts           Which notice each tool shows
+    metadata.ts, structured-data.ts, seo-copy.ts   Titles, descriptions and search-engine data
+    site-config.ts           Site name, address, contact email, analytics ID
+    generators/              The calculation and text-making code for each tool, kept free of interface code
+  types/                   Shared types, category names and colours
+public/                    Icons, logo, social-sharing image and the _headers file
 ```
 
-## How the tools registry works
+## How the tools list works
 
-`src/lib/tools-registry.ts` is the single source of truth. The homepage, the `/tools` listing
-page, the ⌘K command search, and every tool page's "Related tools" section all read from this one
-array — nothing about a tool is hardcoded in more than one place.
+`src/lib/tools-registry.ts` is the single source of truth. The home page, the Tools page, the
+search box, the footer, the sitemap and every tool page read from it, and category counts are
+calculated from it.
 
 ## Adding a new tool
 
-Because of the registry pattern, adding tool #4 (and #5, #6... up to 100+) only takes three steps:
+1. **Register it.** Add an entry to `src/lib/tools-registry.ts` with a unique `slug`, `name`,
+   `tagline`, `description`, `category`, `icon`, `keywords`, `howTo` steps and `faq` items.
+2. **Build the tool.** Create the interface in `src/components/tools/<slug>/<slug>-tool.tsx`. Keep
+   calculations in `src/lib/generators/<slug>.ts` so they can be tested on their own.
+3. **Create the page.** Add `src/app/tools/<slug>/page.tsx`, following an existing tool's page: it
+   uses `ToolPageLayout` and `toolMetadata`.
+4. **Complete the surroundings.** List its three related tools in `src/lib/related-tools.ts`, add
+   its notice in `src/lib/disclaimers.ts` if it is a financial, tax, legal or security tool, and
+   optionally add method, example and limits in `src/lib/tool-content.ts`.
 
-1. **Register it.** Add an entry to the `tools` array in `src/lib/tools-registry.ts` with a unique
-   `slug`, `name`, `tagline`, `description`, `category`, `icon` (any `lucide-react` icon),
-   `keywords` (for search/SEO), `howTo` steps, and `faq` items.
-2. **Build the tool.** Create a client component at
-   `src/components/tools/<slug>/<slug>-tool.tsx` with the tool's actual UI and logic. If the tool
-   needs calculations or text generation, keep that logic UI-free in
-   `src/lib/generators/<slug>.ts` so it's easy to test and reuse.
-3. **Create the route.** Add `src/app/tools/<slug>/page.tsx`:
+The sitemap, search, category counts and structured data update automatically.
 
-   ```tsx
-   import type { Metadata } from "next";
-   import { notFound } from "next/navigation";
+## Blog
 
-   import { ToolPageLayout } from "@/components/tools/tool-page-layout";
-   import { YourTool } from "@/components/tools/<slug>/<slug>-tool";
-   import { getToolBySlug } from "@/lib/tools-registry";
-
-   const tool = getToolBySlug("<slug>");
-
-   export const metadata: Metadata = tool
-     ? {
-         title: tool.name,
-         description: tool.description,
-         alternates: { canonical: `/tools/${tool.slug}` },
-       }
-     : {};
-
-   export default function Page() {
-     if (!tool) notFound();
-     return (
-       <ToolPageLayout tool={tool}>
-         <YourTool />
-       </ToolPageLayout>
-     );
-   }
-   ```
-
-`ToolPageLayout` automatically renders the header, "About this tool", numbered "How to use" steps,
-an FAQ accordion, related tools (matched by category), and JSON-LD structured data
-(`SoftwareApplication` + `FAQPage` + `BreadcrumbList`) for SEO — you never have to rebuild that
-shell per tool.
-
-## Design system
-
-- **Colors:** "Signal" blue (`#3D5AFE`-ish) as the primary accent, deep-ink dark mode background
-  (not pure black), cool off-white light mode background (not cream), amber "Spark" as a secondary
-  accent for highlights like "New" badges.
-- **Type:** Space Grotesk for display/headings, Inter for body text, JetBrains Mono for numbers,
-  currency, and the command-search console — ties into the "tools you actually run" positioning.
-- **Signature element:** the homepage hero's terminal-styled command console, which doubles as a
-  live, filterable search across every tool.
-- All tokens live in `src/app/globals.css` (CSS variables) and `tailwind.config.ts`.
-
-## Included tools (v1)
-
-| Tool | Route | Category |
-| --- | --- | --- |
-| Corporate OOO Generator | `/tools/ooo-generator` | Business |
-| PDF Invoice & Receipt Builder | `/tools/invoice-builder` | Finance |
-| Freelance Rate & Proposal Calculator | `/tools/rate-calculator` | Finance |
-
-## Notes / follow-ups
-
-- `public/favicon.svg` is a simple placeholder mark — swap in real brand assets when ready.
-- `siteConfig.ogImage` points to `/og-image.png`, which doesn't exist yet — add a real 1200×630
-  Open Graph image at that path for link previews.
-- Because this was built offline, `npm install` has not been run — do that first before `npm run
-  dev` or `npm run build`.
+Articles are listed in `src/lib/blog-registry.ts` and live in `src/app/blog/<slug>/`. Each article
+can name related tools, which then link back to it.
